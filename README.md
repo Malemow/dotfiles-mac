@@ -9,7 +9,7 @@
 在全新的 Mac 上，打開終端機只需執行一行指令：
 
 ```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply <YOUR_GITHUB_USERNAME>/dotfiles
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply Malemow/dotfiles-mac
 ```
 
 這會自動完成：
