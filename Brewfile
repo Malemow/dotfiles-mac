@@ -54,4 +54,6 @@ cask "iterm2"
 cask "jordanbaird-ice"
 # Smooths scrolling and set mouse scroll directions independently
 cask "mos"
+# Input method for Bopomofo (Phonetic Symbols of Mandarin Chinese)
+cask "mcbopomofo"
 npm "corepack"

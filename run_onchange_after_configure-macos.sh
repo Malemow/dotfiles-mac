@@ -79,6 +79,26 @@ defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$HOME/.config/it
 defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 
 ###############################################################################
+# McBopomofo (小麥注音輸入法)                                                    #
+###############################################################################
+# 使用水平候選字視窗
+defaults write org.openvanilla.inputmethod.McBopomofo UseHorizontalCandidateList -bool true
+# 候選字字體大小
+defaults write org.openvanilla.inputmethod.McBopomofo CandidateListTextSize -int 16
+# 空白鍵選字
+defaults write org.openvanilla.inputmethod.McBopomofo ChooseCandidateUsingSpaceKey -bool true
+# Esc 清空輸入緩衝區
+defaults write org.openvanilla.inputmethod.McBopomofo EscToCleanInputBuffer -bool true
+# 選字鍵 (123456789)
+defaults write org.openvanilla.inputmethod.McBopomofo CandidateKeys -string "123456789"
+# 選字後游標後移
+defaults write org.openvanilla.inputmethod.McBopomofo MoveCursorAfterSelectingCandidate -bool true
+# Shift+Enter 送出
+defaults write org.openvanilla.inputmethod.McBopomofo ShiftEnterEnabled -bool true
+# 游標後詞組作為候選
+defaults write org.openvanilla.inputmethod.McBopomofo SelectPhraseAfterCursorAsCandidate -bool true
+
+###############################################################################
 # Restart affected apps                                                      #
 ###############################################################################
 for app in "Finder" "Dock"; do
