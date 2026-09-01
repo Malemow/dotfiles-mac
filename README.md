@@ -1,0 +1,107 @@
+# 🍎 Lifan's macOS Dotfiles (Powered by Chezmoi)
+
+這套 Dotfiles 使用 [chezmoi](https://www.chezmoi.io/) 進行管理，支援一鍵配置新 Mac、Homebrew 套件同步、1Password 整合、Zsh/p10k、IdeaVim 與 Neovim 設定。
+
+---
+
+## 🚀 快速開始 (在新 Mac 上一鍵安裝)
+
+在全新的 Mac 上，打開終端機只需執行一行指令：
+
+```bash
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply <YOUR_GITHUB_USERNAME>/dotfiles
+```
+
+這會自動完成：
+1. 下載並安裝 Homebrew 及所有工具與 App（依據 `Brewfile`）
+2. 配置 Zsh、Oh My Zsh 插件與 Powerlevel10k 主題
+3. 建立 Neovim 設定（自動同步 `Malemow/My-NeoVim` 倉庫）
+4. 套用 macOS 最佳化系統偏好設定（鍵盤加速、Finder 顯示副檔名、Dock 動畫等）
+5. 連結 Git 與 1Password SSH 簽署設定
+
+---
+
+## 🛠️ 日常使用指南
+
+### 1. 修改現有設定檔
+建議使用 `chezmoi edit`，它會在編輯後自動幫你比對差異：
+
+```bash
+# 編輯 .zshrc
+chezmoi edit ~/.zshrc
+
+# 編輯 gitconfig
+chezmoi edit ~/.gitconfig
+
+# 編輯 IdeaVim
+chezmoi edit ~/.ideavimrc
+```
+
+### 2. 新增檔案到 Dotfiles 管理
+如果你在 `$HOME` 新增了工具設定檔想納入管理：
+
+```bash
+chezmoi add ~/.config/your-tool/config.toml
+```
+
+### 3. 查看變更與套用
+```bash
+# 查看本地檔案與 dotfiles 倉庫的差異
+chezmoi diff
+
+# 套用變更到當前系統
+chezmoi apply
+```
+
+### 4. 更新 Homebrew 軟體清單
+當你透過 `brew install` 或 `brew install --cask` 安裝了新軟體，可以隨時更新 `Brewfile`：
+
+```bash
+# 重新產生 Brewfile 到 source 倉庫
+brew bundle dump --file="$(chezmoi source-path)/Brewfile" --force
+```
+
+### 5. 提交與推送到 GitHub
+進入 dotfiles 倉庫目錄進行 Git 操作：
+
+```bash
+chezmoi cd
+git add .
+git commit -m "feat: update dotfiles"
+git push
+exit
+```
+
+---
+
+## 🔐 1Password 與敏感資訊管理
+
+本配置已整合 1Password：
+- **Git 簽名**：透過 `op-ssh-sign` 自動使用 1Password 進行 SSH 簽名。
+- **SSH 連線**：`~/.ssh/config` 預設掛載 1Password SSH Agent。
+- **動態密鑰（選用）**：若需在 `.zshrc` 或環境變數注入 API Token，可將檔案改為 `.tmpl` 並使用 `{{ (onepasswordItemFields "ItemName" "credential" "" "").value }}`。
+
+---
+
+## 📁 目錄結構
+
+```text
+~/.local/share/chezmoi/
+├── .chezmoiexternal.toml               # 自動下載 Oh-My-Zsh / 插件 / Neovim 倉庫
+├── .chezmoiignore                      # 避免同步到 $HOME 的檔案（如 README、Brewfile 等）
+├── Brewfile                            # Homebrew 套件清單
+├── dot_zshrc                           # Zsh 核心設定
+├── dot_p10k.zsh                        # Powerlevel10k 主題
+├── dot_zprofile                        # Zprofile (Homebrew / PATH)
+├── dot_zshenv                          # Zshenv (Cargo / Rust)
+├── dot_ideavimrc                       # JetBrains IdeaVim 設定
+├── dot_gitconfig-company               # 公司專用 Git 設定
+├── private_dot_gitconfig               # Git 設定與 1Password 簽名
+├── private_dot_ssh/
+│   └── config                          # SSH Agent 設定
+├── private_dot_config/
+│   ├── btop/btop.conf                  # btop 系統監控設定
+│   └── gh/config.yml                   # GitHub CLI 設定
+├── run_onchange_before_install-packages.sh.tmpl # Brewfile 變更時自動安裝套件
+└── run_onchange_after_configure-macos.sh        # macOS 系統參數設定
+```

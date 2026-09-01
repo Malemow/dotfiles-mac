@@ -1,0 +1,145 @@
+" ============= Setting ============= "
+" 啟用搜尋高亮
+set hlsearch
+
+" 捲動時上下至少保留 5 行
+set scrolloff=5
+
+" 搜尋預設不分大小寫，但若輸入有大寫則改為區分大小寫
+set ignorecase smartcase
+
+" 記錄 1000 筆命令歷史
+set history=1000
+
+" 搜尋時邊輸入邊跳到第一個匹配
+set incsearch
+
+" 顯示相對行號
+set relativenumber
+
+" 閃爍提示取代鈴聲
+set visualbell
+
+" IDEA 重構模式使用 Visual 選取
+set idearefactormode=visual
+
+" 顯示目前已輸入的鍵序列
+set showcmd
+
+" IDEA 狀態列使用灰色圖示
+set ideastatusicon=gray
+
+" ============= Plugin ============= "
+" 啟用 ReplaceWithRegister 插件（IDEA 特有：用寄存器內容覆蓋文字）
+set ReplaceWithRegister
+
+" 啟用 surround 插件功能
+set surround
+
+" 啟用 multiple cursors 插件
+set multiple-cursors
+
+" 啟用 highlightedyank，yank 後高亮顯示
+set highlightedyank
+
+" 啟用 NERDTree 整合（IdeaVim 對應）
+set NERDTree
+
+" 啟用 argtextobj，允許 `daa` 操作參數
+set argtextobj
+
+" 啟用 quickscope，高亮 f/F/t/T 可到達字元
+set quickscope
+
+" 啟用 commentary 插件（gc 註解快捷鍵）
+set commentary
+
+" 啟用任意物件 text-object 插件
+set anyobject
+
+" 啟用 dial 插件（智慧遞增遞減）
+set dial
+
+" 啟用 mini-ai 插件（加強 a/i text object）
+set mini-ai
+
+" 啟用 s 快速跳轉
+set sneak
+
+
+" ============= Plugin Enhancements ============= "
+" ※ 以下皆為插件的強化 keymap，依需求自行啟用或刪除
+
+" -------- Sneak：兩字快速跳躍（強烈推薦啟用） --------
+nmap s <Plug>Sneak_s          " 推薦：s + 兩字母快速跳轉
+nmap S <Plug>Sneak_S          " 推薦：S 反向跳轉
+xmap s <Plug>Sneak_s          " 可選：讓 Visual 模式也能 Sneak
+xmap S <Plug>Sneak_S          " 可選
+
+" -------- Dial：智慧數值遞增遞減（推薦 Plug 版） --------
+nmap <C-a> <Plug>DialIncrement   " 推薦：比原生 <C-a> 更聰明（版本號/布林/enum 都能加）
+nmap <C-x> <Plug>DialDecrement   " 推薦：智慧遞減
+
+" -------- Surround：Visual 快速包覆 --------
+" xmap S <Plug>VSurround         " 可選：用 S 包覆選取（如 S" → 變成 "xxx"）
+
+" -------- Commentary：Vim 原生註解（你已用 <leader>/，此為可選） --------
+" nnoremap gc <Plug>Commentary   " 可選：gc 註解
+" xnoremap gc <Plug>Commentary   " 可選：gc 註解
+
+
+" ============= IDE VIM Keymap ============= "
+sethandler <C-a> a:vim   " Normal 模式：數字加一；Insert 模式：增加縮排（Vim 自動判斷）
+sethandler <C-b> a:vim   " 游標左移（類似 Home 移到行首第一非空白字元）
+sethandler <C-c> a:ide   " IDEA： Copy
+sethandler <C-d> a:vim   " Normal：半頁下捲；Insert：刪除縮排一層
+sethandler <C-e> a:vim   " 視窗向上捲一行（游標不動）
+sethandler <C-f> a:ide   " IDEA 的 Find（搜尋本檔案）
+sethandler <C-g> a:vim   " 顯示檔案資訊（行號、目前位置）
+sethandler <C-h> a:ide   " IDEA：Backspace（刪除字元）
+sethandler <C-i> a:vim   " 跳到 jump list 的下一個位置（前進）
+sethandler <C-j> a:ide   " IDEA：Move Line Down
+sethandler <C-k> a:ide   " IDEA：Move Line Up
+sethandler <C-l> a:vim   " 清除搜尋高亮並重新繪製畫面（redraw）
+sethandler <C-m> a:ide   " Enter／換行交給 IDEA（智能縮排）
+sethandler <C-n> a:vim   " Insert：自動補全下一項
+sethandler <C-o> a:vim   " Insert：執行一次 Normal 動作
+sethandler <C-p> a:ide   " IDEA：Search Everywhere / 全域查詢
+sethandler <C-q> a:vim   " literal insert（插入字元）
+sethandler <C-r> a:vim   " Insert：插入寄存器
+sethandler <C-s> a:vim   " 暫停頁面（IDE 中基本無作用）
+sethandler <C-t> a:vim   " Insert：增加縮排
+sethandler <C-u> a:vim   " Normal：半頁上捲；Insert：刪到行首
+sethandler <C-v> a:ide   " IDEA：貼上
+sethandler <C-w> a:vim   " Insert：刪除上一個 word；Normal：視窗 prefix
+sethandler <C-x> a:vim   " Normal：數字減一；Insert 補全子系統
+sethandler <C-y> a:vim   " 視窗向下捲一行
+sethandler <C-z> a:ide   " IDEA Undo（上一步）
+
+
+" 將 leader 鍵改為空白鍵
+let mapleader=" "
+
+
+" ============= IDE Action Keymap ============= "
+map <leader>r :action RenameElement<CR>
+map <leader>f :action ReformatCode<CR>
+map <leader>q :action QuickJavaDoc<CR>
+map <leader>w :action ShowErrorDescription<CR>
+map <leader>e :action QuickImplementations<CR>
+
+" --- Navigation ---
+map <leader>p :action SelectInProjectView<CR>
+map <leader>o :action FileStructurePopup<CR>
+map <S-a> :action GotoPreviousError<CR>
+map <S-s> :action GotoNextError<CR>
+map <leader>a :action Back<CR>
+map <leader>s :action GotoDeclaration<CR>
+
+" --- Debug ---
+map <leader>r :action Console.Jdbc.Execute<CR>
+map <leader>d :action Debug<CR>
+map <leader>b :action ToggleLineBreakpoint<CR>
+
+" --- UI ---
+map <leader>z :action ToggleDistractionFreeMode<CR>

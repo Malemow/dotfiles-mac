@@ -1,0 +1,27 @@
+#!/bin/bash
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+
+set -eufo pipefail
+
+echo "=================================================="
+echo "📦 Checking and installing Homebrew packages..."
+echo "=================================================="
+
+if [ "$(uname)" = "Darwin" ]; then
+    # Check if Homebrew is installed
+    if ! command -v brew >/dev/null 2>&1; then
+        echo "==> Homebrew not found. Installing Homebrew..."
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        if [ -f "/opt/homebrew/bin/brew" ]; then
+            eval "$(/opt/homebrew/bin/brew shellenv)"
+        fi
+    fi
+
+    # Bundle install
+    if [ -f "{{ .chezmoi.sourceDir }}/Brewfile" ]; then
+        echo "==> Executing brew bundle..."
+        brew bundle --file="{{ .chezmoi.sourceDir }}/Brewfile"
+    fi
+fi
+
+echo "✅ Homebrew packages are up to date."
