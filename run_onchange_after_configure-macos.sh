@@ -71,6 +71,14 @@ defaults write com.apple.dock mru-spaces -bool false
 defaults write com.apple.dock show-recents -bool false
 
 ###############################################################################
+# iTerm2                                                                      #
+###############################################################################
+# Specify the preferences directory
+defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$HOME/.config/iterm2"
+# Tell iTerm2 to use the custom preferences in the directory
+defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
+
+###############################################################################
 # Restart affected apps                                                      #
 ###############################################################################
 for app in "Finder" "Dock"; do
