@@ -1,6 +1,6 @@
 # 🍎 Lifan's macOS Dotfiles (Powered by Chezmoi)
 
-這套 Dotfiles 使用 [chezmoi](https://www.chezmoi.io/) 進行管理，支援一鍵配置新 Mac、Homebrew 套件同步、1Password 整合、Zsh/p10k、IdeaVim 與 Neovim 設定。
+這套 Dotfiles 使用 [chezmoi](https://www.chezmoi.io/) 進行管理，支援一鍵配置新 Mac、Homebrew 套件同步、1Password 整合、Zsh/p10k、IdeaVim、Neovim 與 AI agent CLI（Claude Code / Gemini / Copilot）設定。
 
 ---
 
@@ -18,6 +18,7 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply Malemow/dotfiles-mac
 3. 建立 Neovim 設定（自動同步 `Malemow/My-NeoVim` 倉庫）
 4. 套用 macOS 最佳化系統偏好設定（鍵盤加速、Finder 顯示副檔名、Dock 動畫等）
 5. 連結 Git 與 1Password SSH 簽署設定
+6. 還原 AI agent CLI 設定，並依 `.skill-lock.json` 重新安裝全域 agent skills
 
 ---
 
@@ -74,6 +75,44 @@ exit
 
 ---
 
+## 🤖 AI Agent CLI 設定
+
+納管 Claude Code、Gemini/Antigravity、GitHub Copilot CLI 與 agent skills，**只收設定、不收執行期資料**
+（`~/.claude` 光是對話紀錄與外掛就有 1.2G，全部排除在 `.chezmoiignore`）。
+
+| 檔案 | 說明 |
+| --- | --- |
+| `dot_claude/CLAUDE.md` | Claude Code 全域指令 |
+| `dot_claude/settings.json.tmpl` | statusline、啟用的 plugin 與 marketplace、主題（路徑以 `.chezmoi.homeDir` 樣板化） |
+| `dot_gemini/GEMINI.md` | Gemini CLI 全域指令 |
+| `dot_gemini/antigravity-cli/private_settings.json.tmpl` | Antigravity CLI 設定（telemetry、trustedWorkspaces） |
+| `dot_copilot/copilot-instructions.md` | GitHub Copilot CLI 全域指令 |
+| `dot_agents/dot_skill-lock.json` | 全域 agent skills 的 lock file |
+
+### Skills 還原機制
+
+skills 本體（約 3.3M）不進 git，改由 lock file 重建：
+`run_onchange_after_install-skills.sh.tmpl` 會讀 `~/.agents/.skill-lock.json`，
+把尚未安裝的 skill 依來源分組，呼叫 `npx skills add -g <source> -s <skills> -a claude -y` 裝回來，
+並自動把 `git@github.com:owner/repo.git` 正規化成 `owner/repo`（走 HTTPS，不需 SSH 金鑰）。
+已安裝的會跳過，可重複執行。
+
+新增或更新 skill 後，記得把 lock file 重新納管：
+
+```bash
+chezmoi add ~/.agents/.skill-lock.json
+```
+
+### 沒有納管的東西
+
+- `~/.claude.json` — 含 `oauthAccount`、`userID`、`machineID` 與所有本機專案路徑
+- `~/.claude/plugins`（397M）— 由 `settings.json` 的 `enabledPlugins` 與 `extraKnownMarketplaces` 自動重裝
+- `~/.claude/skills` — 由 skills CLI 建立的 symlink，指向 `~/.agents/skills`
+- `~/.gemini/config/config.json` — 只含本機隨機產生的 `remoteControlHostname`
+- 各家的 `projects/`、`sessions/`、`logs/`、`cache/`、`*.db` 等執行期資料
+
+---
+
 ## 🔐 1Password 與敏感資訊管理
 
 本配置已整合 1Password：
@@ -96,6 +135,17 @@ exit
 ├── dot_zshenv                          # Zshenv (Cargo / Rust)
 ├── dot_ideavimrc                       # JetBrains IdeaVim 設定
 ├── dot_gitconfig-company               # 公司專用 Git 設定
+├── dot_claude/
+│   ├── CLAUDE.md                       # Claude Code 全域指令
+│   └── settings.json.tmpl              # Claude Code 設定（statusline / plugins / theme）
+├── dot_gemini/
+│   ├── GEMINI.md                       # Gemini CLI 全域指令
+│   └── antigravity-cli/
+│       └── private_settings.json.tmpl  # Antigravity CLI 設定
+├── dot_copilot/
+│   └── copilot-instructions.md         # GitHub Copilot CLI 全域指令
+├── dot_agents/
+│   └── dot_skill-lock.json             # 全域 agent skills lock file
 ├── private_dot_gitconfig               # Git 設定與 1Password 簽名
 ├── private_dot_ssh/
 │   └── config                          # SSH Agent 設定
@@ -105,6 +155,7 @@ exit
 │   ├── iterm2/com.googlecode.iterm2.plist # iTerm2 完整設定（外觀、快捷鍵、Profile）
 │   └── spotify-player/app.toml         # spotify-player CLI 設定
 ├── run_onchange_before_install-packages.sh.tmpl # Brewfile 變更時自動安裝套件
-└── run_onchange_after_configure-macos.sh        # macOS 系統參數與 iTerm2 設定
+├── run_onchange_after_configure-macos.sh        # macOS 系統參數與 iTerm2 設定
+└── run_onchange_after_install-skills.sh.tmpl    # 依 lock file 還原 agent skills
 ```
 

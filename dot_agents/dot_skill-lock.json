@@ -1,0 +1,249 @@
+{
+  "version": 3,
+  "skills": {
+    "antfu": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/antfu/SKILL.md",
+      "skillFolderHash": "d6edd7909c7f8c075045bf6eaf1ffcc640b5f3c5",
+      "installedAt": "2026-08-06T13:35:12.496Z",
+      "updatedAt": "2026-08-06T13:35:12.496Z"
+    },
+    "antfu-design": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/antfu-design/SKILL.md",
+      "skillFolderHash": "5b3b9e205ee6d4e1256a18d8d61c6de8a75f9ed6",
+      "installedAt": "2026-08-06T13:35:12.500Z",
+      "updatedAt": "2026-08-06T13:35:12.500Z"
+    },
+    "nitro": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/nitro/SKILL.md",
+      "skillFolderHash": "911cece467e0c397e17fe6ec0d86761912f50bbd",
+      "installedAt": "2026-08-06T13:35:12.501Z",
+      "updatedAt": "2026-08-06T13:35:12.501Z"
+    },
+    "nuxt": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/nuxt/SKILL.md",
+      "skillFolderHash": "ba8be4b780930ce182fbd2cc910ba6478d2ba90e",
+      "installedAt": "2026-08-06T13:35:12.502Z",
+      "updatedAt": "2026-08-06T13:35:12.502Z"
+    },
+    "pinia": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/pinia/SKILL.md",
+      "skillFolderHash": "39d25e6812ea8ec3361fd18c2551629bd1afa344",
+      "installedAt": "2026-08-06T13:35:12.503Z",
+      "updatedAt": "2026-08-06T13:35:12.503Z"
+    },
+    "pnpm": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/pnpm/SKILL.md",
+      "skillFolderHash": "4be8fd8b101fbcba93f2fbc432802034b294c790",
+      "installedAt": "2026-08-06T13:35:12.504Z",
+      "updatedAt": "2026-08-06T13:35:12.504Z"
+    },
+    "slidev": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/slidev/SKILL.md",
+      "skillFolderHash": "75b5a90dc6ec5f412ddb59dabf9632fde44edbaa",
+      "installedAt": "2026-08-06T13:35:12.504Z",
+      "updatedAt": "2026-08-06T13:35:12.504Z"
+    },
+    "tsdown": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/tsdown/SKILL.md",
+      "skillFolderHash": "d2deb9ea5fee2fcbdecbc7e450e5facbfa870f8c",
+      "installedAt": "2026-08-06T13:35:12.505Z",
+      "updatedAt": "2026-08-06T13:35:12.505Z"
+    },
+    "turborepo": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/turborepo/SKILL.md",
+      "skillFolderHash": "7a52e4526bc1faa18b03a96ccac57ce4934905ac",
+      "installedAt": "2026-08-06T13:35:12.506Z",
+      "updatedAt": "2026-08-06T13:35:12.506Z"
+    },
+    "unocss": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/unocss/SKILL.md",
+      "skillFolderHash": "452e862171de4e1b618b6602b8f073375811bca8",
+      "installedAt": "2026-08-06T13:35:12.507Z",
+      "updatedAt": "2026-08-06T13:35:12.507Z"
+    },
+    "vite": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/vite/SKILL.md",
+      "skillFolderHash": "3c0dc60ce4ffc34fca02aaa7eb21130ae48c8dff",
+      "installedAt": "2026-08-06T13:35:12.508Z",
+      "updatedAt": "2026-08-06T13:35:12.508Z"
+    },
+    "vitepress": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/vitepress/SKILL.md",
+      "skillFolderHash": "93ad9feab1c2218b8f42008a28e3a832d0473693",
+      "installedAt": "2026-08-06T13:35:12.509Z",
+      "updatedAt": "2026-08-06T13:35:12.509Z"
+    },
+    "vitest": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/vitest/SKILL.md",
+      "skillFolderHash": "6e59e3b95305499c21fc401b3dbddedbb8ead8a6",
+      "installedAt": "2026-08-06T13:35:12.510Z",
+      "updatedAt": "2026-08-06T13:35:12.510Z"
+    },
+    "vue": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/vue/SKILL.md",
+      "skillFolderHash": "cff239de1fa9a889b40166c85d13157b8ae5408c",
+      "installedAt": "2026-08-06T13:35:12.511Z",
+      "updatedAt": "2026-08-06T13:35:12.511Z"
+    },
+    "vue-best-practices": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/vue-best-practices/SKILL.md",
+      "skillFolderHash": "8a9b83906ebb17c3c6beafdd6fc43908d5f03fef",
+      "installedAt": "2026-08-06T13:35:12.511Z",
+      "updatedAt": "2026-08-06T13:35:12.511Z"
+    },
+    "vue-router-best-practices": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/vue-router-best-practices/SKILL.md",
+      "skillFolderHash": "3da2ed7613689bd1bc1a25ee7c0e4b47a282ec2f",
+      "installedAt": "2026-08-06T13:35:12.512Z",
+      "updatedAt": "2026-08-06T13:35:12.512Z"
+    },
+    "vue-testing-best-practices": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/vue-testing-best-practices/SKILL.md",
+      "skillFolderHash": "867c2a3b4daa4f5e8f604073a997ebd52a47676d",
+      "installedAt": "2026-08-06T13:35:12.512Z",
+      "updatedAt": "2026-08-06T13:35:12.512Z"
+    },
+    "vueuse-functions": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/vueuse-functions/SKILL.md",
+      "skillFolderHash": "e5dae44ad9e9656ef024360cd86c8ba7b1c0ba93",
+      "installedAt": "2026-08-06T13:35:12.513Z",
+      "updatedAt": "2026-08-06T13:35:12.513Z"
+    },
+    "web-design-guidelines": {
+      "source": "antfu/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/antfu/skills.git",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "skillFolderHash": "f5ec07bc854a6b2e66dc28a02aa6cdc2ab7c23f5",
+      "installedAt": "2026-08-06T13:35:12.514Z",
+      "updatedAt": "2026-08-06T13:35:12.514Z"
+    },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "installedAt": "2026-08-06T13:35:42.476Z",
+      "updatedAt": "2026-08-06T13:35:42.476Z"
+    },
+    "defuddle": {
+      "source": "git@github.com:kepano/obsidian-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
+      "skillPath": "skills/defuddle/SKILL.md",
+      "skillFolderHash": "0ed68bc3e818ba0e6b8d192357ea3daaf552a3893f8854e7fd43c06831f91323",
+      "installedAt": "2026-09-01T06:08:45.686Z",
+      "updatedAt": "2026-09-01T06:08:45.686Z"
+    },
+    "json-canvas": {
+      "source": "git@github.com:kepano/obsidian-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
+      "skillPath": "skills/json-canvas/SKILL.md",
+      "skillFolderHash": "56cbac74a93e4fba97f4d44bccfdeaae89e545b223f47df392c7705e01e6c543",
+      "installedAt": "2026-09-01T06:08:45.688Z",
+      "updatedAt": "2026-09-01T06:08:45.688Z"
+    },
+    "obsidian-bases": {
+      "source": "git@github.com:kepano/obsidian-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
+      "skillPath": "skills/obsidian-bases/SKILL.md",
+      "skillFolderHash": "65db029661f38daadc8b8eb755bd7b96011336f49bdc11e966ec7fd157d8f125",
+      "installedAt": "2026-09-01T06:08:45.688Z",
+      "updatedAt": "2026-09-01T06:08:45.688Z"
+    },
+    "obsidian-cli": {
+      "source": "git@github.com:kepano/obsidian-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
+      "skillPath": "skills/obsidian-cli/SKILL.md",
+      "skillFolderHash": "f46ae626875f7e47c410c2ee93896c4526024ebe127719e8fb430261b5677edc",
+      "installedAt": "2026-09-01T06:08:45.689Z",
+      "updatedAt": "2026-09-01T06:08:45.689Z"
+    },
+    "obsidian-markdown": {
+      "source": "git@github.com:kepano/obsidian-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
+      "skillPath": "skills/obsidian-markdown/SKILL.md",
+      "skillFolderHash": "0f47297035d7824e7bf0f1984e8145a59a123e2258b5d54c9ac9642f9f77e177",
+      "installedAt": "2026-09-01T06:08:45.690Z",
+      "updatedAt": "2026-09-01T06:08:45.690Z"
+    }
+  },
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "antigravity",
+    "antigravity-cli",
+    "cline",
+    "codex",
+    "cursor",
+    "deepagents",
+    "gemini-cli",
+    "github-copilot",
+    "kimi-code-cli",
+    "opencode",
+    "warp",
+    "zed",
+    "claude-code"
+  ]
+}

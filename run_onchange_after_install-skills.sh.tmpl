@@ -1,0 +1,45 @@
+#!/bin/bash
+# 依 ~/.agents/.skill-lock.json 還原全域 agent skills（vercel-labs/skills CLI）。
+# lock 內容變動時才會重跑：
+# skill-lock hash: {{ include "dot_agents/dot_skill-lock.json" | sha256sum }}
+
+set -euo pipefail
+
+LOCK="{{ .chezmoi.homeDir }}/.agents/.skill-lock.json"
+STORE="{{ .chezmoi.homeDir }}/.agents/skills"
+
+[ -f "$LOCK" ] || { echo "找不到 $LOCK，略過 skills 還原"; exit 0; }
+
+command -v npx >/dev/null 2>&1 || { echo "找不到 npx，略過 skills 還原"; exit 0; }
+
+# 輸出「來源<TAB>逗號分隔的未安裝 skill 名稱」；GitHub SSH URL 正規化成 owner/repo。
+missing=$(python3 - "$LOCK" "$STORE" <<'PY'
+import json, os, re, sys, collections
+
+lock, store = sys.argv[1], sys.argv[2]
+with open(lock) as f:
+    skills = json.load(f).get("skills", {})
+
+groups = collections.defaultdict(list)
+for name, meta in skills.items():
+    if os.path.exists(os.path.join(store, name)):
+        continue
+    src = meta.get("source", "")
+    m = re.match(r"^(?:git@github\.com:|https://github\.com/)(.+?)(?:\.git)?$", src)
+    groups[m.group(1) if m else src].append(name)
+
+for src, names in groups.items():
+    print(f"{src}\t{','.join(sorted(names))}")
+PY
+)
+
+if [ -z "$missing" ]; then
+    echo "所有 skills 皆已安裝，無需處理"
+    exit 0
+fi
+
+while IFS=$'\t' read -r source names; do
+    [ -n "$source" ] || continue
+    echo "==> 安裝 skills: $source -> $names"
+    npx -y skills@latest add -g "$source" -s "$names" -a claude -y
+done <<< "$missing"

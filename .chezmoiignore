@@ -1,3 +1,50 @@
 README.md
 Brewfile
 .DS_Store
+
+# ── AI agent 工具：只納管設定，其餘為執行期資料 ────────────────────────
+# 用途是防止 `chezmoi add -r` 誤把這些巨大／含隱私的路徑加進來。
+
+# Claude Code（~/.claude 共 1.2G，幾乎都是執行期資料）
+.claude.json
+.claude/projects
+.claude/plugins
+.claude/jobs
+.claude/file-history
+.claude/sessions
+.claude/session-env
+.claude/shell-snapshots
+.claude/paste-cache
+.claude/image-cache
+.claude/backups
+.claude/cache
+.claude/tasks
+.claude/plans
+.claude/ide
+.claude/daemon
+.claude/daemon.*
+.claude/history.jsonl
+.claude/stats-cache.json
+.claude/mcp-needs-auth-cache.json
+.claude/.last-cleanup
+.claude/settings.json.bak.*
+.claude/settings.local.json
+# skills 由 skills CLI 建立 symlink 指向 ~/.agents/skills，不進 git
+.claude/skills
+
+# Gemini / Antigravity CLI
+.gemini/antigravity-cli/*
+!.gemini/antigravity-cli/settings.json
+# 只含本機隨機產生的 remoteControlHostname
+.gemini/config
+
+# GitHub Copilot CLI
+.copilot/config.json
+.copilot/logs
+.copilot/session-state
+.copilot/session-store.db*
+.copilot/jb
+.copilot/installed-plugins
+
+# agent skills：只納管 lock file，內容由 run_onchange_after_install-skills.sh 還原
+.agents/skills
