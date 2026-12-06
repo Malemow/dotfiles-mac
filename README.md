@@ -83,7 +83,10 @@ exit
 | 檔案 | 說明 |
 | --- | --- |
 | `dot_claude/CLAUDE.md` | Claude Code 全域指令 |
-| `dot_claude/settings.json.tmpl` | statusline、啟用的 plugin 與 marketplace、主題（路徑以 `.chezmoi.homeDir` 樣板化） |
+| `.chezmoitemplates/claude-settings.json` | Claude Code 共用設定：hooks、主題、語言、autoMode（路徑以 `.chezmoi.homeDir` 樣板化） |
+| `dot_claude/modify_settings.json` | 把共用設定合併進 `~/.claude/settings.json`，保留本機的 `enabledPlugins`、`extraKnownMarketplaces`、`pluginConfigs`、`statusLine` |
+| `private_dot_config/claude-kit/manifest.json` | plugin / skill / MCP 清單，給 `claude-kit` 讀取（見下方） |
+| `dot_local/bin/executable_claude-kit` | 依清單查看、選擇性安裝的 script |
 | `dot_gemini/GEMINI.md` | Gemini CLI 全域指令 |
 | `dot_gemini/antigravity-cli/private_settings.json.tmpl` | Antigravity CLI 設定（telemetry、trustedWorkspaces） |
 | `dot_copilot/copilot-instructions.md` | GitHub Copilot CLI 全域指令 |
@@ -91,10 +94,34 @@ exit
 ### 沒有納管的東西
 
 - `~/.claude.json` — 含 `oauthAccount`、`userID`、`machineID` 與所有本機專案路徑
-- `~/.claude/plugins`（397M）— 由 `settings.json` 的 `enabledPlugins` 與 `extraKnownMarketplaces` 自動重裝
-- `~/.claude/skills` — Claude Code 自行同步的 skills
+- `~/.claude/plugins`（397M）、`~/.claude/skills`、MCP 設定 — 每台機器自行決定要裝什麼，用 `claude-kit` 安裝
 - `~/.gemini/config/config.json` — 只含本機隨機產生的 `remoteControlHostname`
 - 各家的 `projects/`、`sessions/`、`logs/`、`cache/`、`*.db` 等執行期資料
+
+### claude-kit：選擇性安裝 plugin / skill / MCP
+
+chezmoi **不會**自動安裝任何 plugin、skill 或 MCP，只會放好 `claude-kit` 和清單
+`~/.config/claude-kit/manifest.json`。每台機器自己看狀態、挑要裝的：
+
+```bash
+claude-kit list                      # 全部項目：✓ 已安裝 / ✗ 未安裝，另列「本機有、清單沒列」的項目
+claude-kit list skill --missing      # 只看某一類（plugin / skill / mcp），可加 --missing / --installed
+claude-kit install                   # 用 fzf 從未安裝的項目挑選（Tab 多選）
+claude-kit install plugin:prisma@anthropic-plugin-directory skill:vue mcp:drawio@~
+```
+
+ID 格式：`plugin:<name>@<marketplace>`、`skill:<name>`、`mcp:<name>@<project>`。
+
+| 類型 | 安裝方式 | 判斷已安裝 |
+| --- | --- | --- |
+| plugin | 需要時先 `claude plugin marketplace add`，再 `claude plugin install` | `~/.claude/plugins/installed_plugins.json` |
+| skill | `npx skills add <source> -s <name> -g -a claude-code`，同 source 一次裝 | `~/.claude/skills/<name>/SKILL.md` |
+| mcp | 切到 `project` 目錄後 `claude mcp add-json -s local`（目錄不存在就略過） | `~/.claude.json` 對應專案的 `mcpServers` |
+
+- **密鑰不進 git**：MCP 的 `headers_env` 只記環境變數名稱（例如 `translate` 的 `Authorization` 讀 `TRANSLATE_MCP_AUTH`），沒設就在安裝時互動輸入。
+- **新增項目**：在某台裝了新東西後，`claude-kit list` 會列在最下面，手動補進 `manifest.json` 再 commit。
+- **只裝不刪**：從清單拿掉的項目不會自動從各台機器移除，要自己 `claude plugin uninstall` / `npx skills remove` / `claude mcp remove`。
+- 依賴：`jq`（macOS 內建 `/usr/bin/jq`）、`fzf`（互動挑選，Brewfile）、`npx`（裝 skills，Node 由 Brewfile 的 `fnm` 安裝）；相容 macOS 內建的 bash 3.2。
 
 ---
 
@@ -113,6 +140,8 @@ exit
 ~/.local/share/chezmoi/
 ├── .chezmoiexternal.toml               # 自動下載 Oh-My-Zsh / 插件 / Neovim 倉庫
 ├── .chezmoiignore                      # 避免同步到 $HOME 的檔案（如 README、Brewfile 等）
+├── .chezmoitemplates/
+│   └── claude-settings.json            # Claude Code 共用設定（給 modify_settings.json 使用）
 ├── Brewfile                            # Homebrew 套件清單
 ├── dot_zshrc                           # Zsh 核心設定
 ├── dot_p10k.zsh                        # Powerlevel10k 主題
@@ -122,7 +151,7 @@ exit
 ├── dot_gitconfig-company               # 公司專用 Git 設定
 ├── dot_claude/
 │   ├── CLAUDE.md                       # Claude Code 全域指令
-│   └── settings.json.tmpl              # Claude Code 設定（statusline / plugins / theme）
+│   └── modify_settings.json            # 合併共用設定，保留本機 plugin / statusline
 ├── dot_gemini/
 │   ├── GEMINI.md                       # Gemini CLI 全域指令
 │   └── antigravity-cli/
@@ -132,8 +161,11 @@ exit
 ├── private_dot_gitconfig               # Git 設定與 1Password 簽名
 ├── private_dot_ssh/
 │   └── config                          # SSH Agent 設定
+├── dot_local/bin/
+│   └── executable_claude-kit           # plugin / skill / MCP 查看與選擇性安裝
 ├── private_dot_config/
 │   ├── btop/btop.conf                  # btop 系統監控設定
+│   ├── claude-kit/manifest.json        # claude-kit 的安裝清單
 │   ├── gh/config.yml                   # GitHub CLI 設定
 │   └── iterm2/com.googlecode.iterm2.plist # iTerm2 完整設定（外觀、快捷鍵、Profile）
 ├── run_onchange_before_install-packages.sh.tmpl # Brewfile 變更時自動安裝套件
