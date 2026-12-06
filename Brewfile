@@ -28,10 +28,10 @@ brew "go"
 brew "neovim"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
-# Command driven spotify player
-brew "spotify_player"
 # Official tldr client written in Rust
 brew "tlrc"
+# Terminal multiplexer
+brew "tmux"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Fish-like fast/unobtrusive autosuggestions for zsh
@@ -42,6 +42,8 @@ brew "zsh-completions"
 brew "zsh-syntax-highlighting"
 # Command-line interface for 1Password
 cask "1password-cli"
+# Claude desktop app
+cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
 cask "font-jetbrains-maple-mono-nf"
