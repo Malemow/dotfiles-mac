@@ -1,4 +1,107 @@
 {
+  "respectGitignore": false,
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{ .chezmoi.homeDir }}/.config/iterm2/it2\" handle-agent-hook"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{ .chezmoi.homeDir }}/.config/iterm2/it2\" handle-agent-hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{ .chezmoi.homeDir }}/.config/iterm2/it2\" handle-agent-hook"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{ .chezmoi.homeDir }}/.config/iterm2/it2\" handle-agent-hook"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{ .chezmoi.homeDir }}/.config/iterm2/it2\" handle-agent-hook"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{ .chezmoi.homeDir }}/.config/iterm2/it2\" handle-agent-hook"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{ .chezmoi.homeDir }}/.config/iterm2/it2\" handle-agent-hook"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{ .chezmoi.homeDir }}/.config/iterm2/it2\" handle-agent-hook"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{ .chezmoi.homeDir }}/.config/iterm2/it2\" handle-agent-hook"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"{{ .chezmoi.homeDir }}/.config/iterm2/it2\" handle-agent-hook"
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "bash \"{{ .chezmoi.homeDir }}/.claude/plugins/claude-hud/statusline.sh\"",
@@ -6,33 +109,128 @@
   },
   "enabledPlugins": {
     "claude-hud@claude-hud": true,
-    "agent-sdk-dev@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
-    "skill-creator@claude-plugins-official": true,
-    "playwright@claude-plugins-official": true,
-    "github@claude-plugins-official": true,
+    "prismantis@prismantis": true,
+    "frontend-design@anthropic-plugin-directory": true,
+    "code-review-anthropics@anthropic-plugin-directory": true,
+    "skill-creator@anthropic-plugin-directory": true,
+    "playwright@anthropic-plugin-directory": true,
     "typescript-lsp@claude-plugins-official": true,
-    "commit-commands@claude-plugins-official": true,
-    "figma@claude-plugins-official": true,
-    "supabase@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true,
-    "claude-code-setup@claude-plugins-official": true,
-    "chrome-devtools-mcp@claude-plugins-official": true
+    "claude-code-setup@anthropic-plugin-directory": true,
+    "commit-commands@anthropic-plugin-directory": true,
+    "pr-review-toolkit@anthropic-plugin-directory": true,
+    "gopls-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "php-lsp@claude-plugins-official": true,
+    "cloudflare@anthropic-plugin-directory": true,
+    "laravel-boost@anthropic-plugin-directory": true,
+    "lua-lsp@claude-plugins-official": true,
+    "prisma@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
-    "vue-skills": {
-      "source": {
-        "source": "github",
-        "repo": "vuejs-ai/skills"
-      }
-    },
     "claude-hud": {
       "source": {
         "source": "github",
         "repo": "jarrodwatts/claude-hud"
       }
+    },
+    "dbhub": {
+      "source": {
+        "source": "github",
+        "repo": "bytebase/dbhub"
+      }
+    },
+    "prismantis": {
+      "source": {
+        "source": "github",
+        "repo": "NahumLitvin/prismantis"
+      }
     }
   },
+  "language": "Chinese(Taiwan)",
+  "pluginConfigs": {
+    "prismantis@prismantis": {
+      "options": {
+        "apiTable": "full",
+        "benchTable": "trend",
+        "bubbleLabels": "small",
+        "clock": "12h",
+        "codeStyle": "plain",
+        "compareTable": "full",
+        "copyButtons": true,
+        "copyButtonStyle": "dim",
+        "desktopColors": "off",
+        "diagramHints": true,
+        "diffStyle": "card",
+        "enabled": true,
+        "folds": "closed",
+        "fullPaths": true,
+        "groupTable": "full",
+        "headingStyle": "banner",
+        "heatTable": "color",
+        "highlightNumbers": true,
+        "highlightPaths": true,
+        "issueHint": true,
+        "keyPointHint": false,
+        "kvTable": "full",
+        "latex": false,
+        "listMarker": "dash",
+        "mermaid": true,
+        "mermaidAscii": false,
+        "pieStyle": "bars",
+        "pivotTable": "transpose",
+        "planStyle": "off",
+        "promptCopyButtons": false,
+        "promptStyle": "bubble",
+        "replyStyle": "auto",
+        "rtl": "auto",
+        "runningDot": "ring",
+        "schemaTable": "full",
+        "scriptStyle": "frame",
+        "sectionCopyButtons": false,
+        "statusMatrix": "summary",
+        "tableLayout": "classic",
+        "tableStyle": "box",
+        "taskStyle": "progress",
+        "testMatrix": "report",
+        "textCopyButtons": true,
+        "theme": "dracula",
+        "toolOutput": "full",
+        "toolRows": true,
+        "toolStyle": "chat",
+        "treeTable": "full",
+        "unreadPrompts": false
+      }
+    }
+  },
+  "showThinkingSummaries": true,
   "skipDangerousModePermissionPrompt": true,
-  "theme": "dark-ansi"
+  "theme": "dark-ansi",
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: unknown — origin/HEAD unset, no remotes configured",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo only — {{ .chezmoi.homeDir }}/Documents/TCIT/my-doc (no remotes configured, no additional orgs configured)",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: {{ .chezmoi.homeDir }}/Documents/TCIT/my-doc (no remotes configured; empty repo, 0 tracked files)",
+      "**Org-specific CLIs**: None configured"
+    ]
+  }
 }
