@@ -20,7 +20,7 @@ if [ "$(uname)" = "Darwin" ]; then
     # Bundle install
     if [ -f "{{ .chezmoi.sourceDir }}/Brewfile" ]; then
         echo "==> Executing brew bundle..."
-        brew bundle --file="{{ .chezmoi.sourceDir }}/Brewfile"
+        brew bundle --no-upgrade --file="{{ .chezmoi.sourceDir }}/Brewfile"
     fi
 fi
 

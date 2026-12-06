@@ -30,8 +30,8 @@ brew "neovim"
 brew "ripgrep"
 # Command driven spotify player
 brew "spotify_player"
-# Simplified and community-driven man pages
-brew "tldr"
+# Official tldr client written in Rust
+brew "tlrc"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # Fish-like fast/unobtrusive autosuggestions for zsh
@@ -52,8 +52,5 @@ cask "grid"
 cask "iterm2"
 # Menu bar manager
 cask "jordanbaird-ice"
-# Smooths scrolling and set mouse scroll directions independently
-cask "mos"
 # Input method for Bopomofo (Phonetic Symbols of Mandarin Chinese)
 cask "mcbopomofo"
-npm "corepack"

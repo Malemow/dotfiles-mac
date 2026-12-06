@@ -29,7 +29,7 @@ Brewfile
 .claude/.last-cleanup
 .claude/settings.json.bak.*
 .claude/settings.local.json
-# skills 由 skills CLI 建立 symlink 指向 ~/.agents/skills，不進 git
+# Claude Code 自行同步的 skills，不進 git
 .claude/skills
 
 # Gemini / Antigravity CLI
@@ -46,5 +46,3 @@ Brewfile
 .copilot/jb
 .copilot/installed-plugins
 
-# agent skills：只納管 lock file，內容由 run_onchange_after_install-skills.sh 還原
-.agents/skills
