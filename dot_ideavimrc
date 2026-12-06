@@ -127,6 +127,7 @@ map <leader>f :action ReformatCode<CR>
 map <leader>q :action QuickJavaDoc<CR>
 map <leader>w :action ShowErrorDescription<CR>
 map <leader>e :action QuickImplementations<CR>
+map <leader>t :action Translation.EditorTranslateAction<CR>
 
 " --- Navigation ---
 map <leader>p :action SelectInProjectView<CR>
