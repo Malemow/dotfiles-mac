@@ -31,7 +31,7 @@ usage() {
   list [plugin|skill|mcp] [--missing|--installed]
         列出 manifest 內的項目與安裝狀態，並列出本機有、manifest 沒有的項目
   install [ID...]
-        不帶 ID：用 fzf 從「未安裝」挑選（Tab 多選）
+        不帶 ID：用 fzf 從「未安裝」挑選（Tab 多選；可用 CLAUDE_KIT_FZF_OPTS 加選項）
         帶 ID：直接安裝，例如 plugin:prisma@anthropic-plugin-directory
                skill:vue  mcp:drawio@~
   help
@@ -235,16 +235,20 @@ install_mcp() {
 
 pick_missing() {
   need fzf
-  status_rows | awk -F'\t' '$4==0 { printf "%s\t%s\n", $2, $3 }' \
-    | fzf --multi --delimiter=$'\t' --with-nth=1,2 --prompt='安裝> ' \
-          --header='Tab 多選、Enter 確認（只列未安裝）' \
-    | cut -f1
+  local missing
+  missing=$(status_rows | awk -F'\t' '$4==0 { printf "%s\t%s\n", $2, $3 }')
+  [ -n "$missing" ] || return 2
+  fzf --multi --delimiter=$'\t' --with-nth=1,2 --prompt='安裝> ' \
+      --header='Tab 多選、Enter 確認、Esc 取消（只列未安裝）' \
+      ${CLAUDE_KIT_FZF_OPTS:-} <<<"$missing" | cut -f1
 }
 
 cmd_install() {
-  local ids=() id
+  local ids=() id picked rc=0
   if [ $# -eq 0 ]; then
-    while IFS= read -r id; do [ -n "$id" ] && ids+=("$id"); done < <(pick_missing || true)
+    picked=$(pick_missing) || rc=$?
+    [ "$rc" -ne 2 ] || { echo "manifest 裡的項目都已安裝，沒有可選的。"; return 0; }
+    while IFS= read -r id; do [ -n "$id" ] && ids+=("$id"); done <<<"$picked"
     [ ${#ids[@]} -gt 0 ] || { echo "沒有選擇任何項目。"; return 0; }
   else
     ids=("$@")
