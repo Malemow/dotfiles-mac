@@ -1,0 +1,273 @@
+#!/usr/bin/env bash
+# claude-kit — 依 manifest 查看／選擇性安裝 Claude Code 的 plugin、skill、MCP。
+# chezmoi 只負責放這支 script 和 manifest，不會自動執行。
+set -euo pipefail
+
+MANIFEST="${CLAUDE_KIT_MANIFEST:-$HOME/.config/claude-kit/manifest.json}"
+CLAUDE_JSON="$HOME/.claude.json"
+PLUGINS_JSON="$HOME/.claude/plugins/installed_plugins.json"
+MARKETS_JSON="$HOME/.claude/plugins/known_marketplaces.json"
+SKILLS_DIR="$HOME/.claude/skills"
+AGENT_SKILLS_DIR="$HOME/.agents/skills"
+
+if [ -t 1 ]; then
+  C_OK=$'\e[32m'; C_NO=$'\e[31m'; C_DIM=$'\e[2m'; C_B=$'\e[1m'; C_0=$'\e[0m'
+else
+  C_OK=; C_NO=; C_DIM=; C_B=; C_0=
+fi
+
+die()  { printf '%s\n' "claude-kit: $*" >&2; exit 1; }
+info() { printf '%s==>%s %s\n' "$C_B" "$C_0" "$*"; }
+warn() { printf '%s!!%s  %s\n' "$C_NO" "$C_0" "$*" >&2; }
+
+need() { command -v "$1" >/dev/null 2>&1 || die "需要 $1"; }
+need jq
+[ -f "$MANIFEST" ] || die "找不到 manifest：$MANIFEST"
+
+usage() {
+  cat <<EOF
+用法：claude-kit <指令> [選項]
+
+  list [plugin|skill|mcp] [--missing|--installed]
+        列出 manifest 內的項目與安裝狀態，並列出本機有、manifest 沒有的項目
+  install [ID...]
+        不帶 ID：用 fzf 從「未安裝」挑選（Tab 多選）
+        帶 ID：直接安裝，例如 plugin:prisma@anthropic-plugin-directory
+               skill:vue  mcp:drawio@~
+  help
+
+ID 格式：plugin:<name>@<marketplace>  skill:<name>  mcp:<name>@<project>
+manifest：${MANIFEST}（可用 CLAUDE_KIT_MANIFEST 覆寫）
+EOF
+}
+
+# ── 展開 ~ ───────────────────────────────────────────────────────────
+expand_path() { case "$1" in "~") printf '%s' "$HOME" ;; "~/"*) printf '%s/%s' "$HOME" "${1#\~/}" ;; *) printf '%s' "$1" ;; esac; }
+
+# ── manifest → TSV：kind  id  desc ─────────────────────────────────────
+manifest_rows() {
+  jq -r '
+    (.plugins[]  | ["plugin", "plugin:\(.id)", (.desc // "")]),
+    (.skills[]   | .source as $s | .names[] | ["skill", "skill:\(.)", $s]),
+    (.mcp[]      | ["mcp", "mcp:\(.name)@\(.project // "~")", "\(.desc // "") [\(.scope // "local")]"])
+    | @tsv' "$MANIFEST"
+}
+
+# ── 安裝狀態 ─────────────────────────────────────────────────────────
+plugin_installed() {
+  [ -f "$PLUGINS_JSON" ] && jq -e --arg id "$1" '.plugins[$id] != null' "$PLUGINS_JSON" >/dev/null
+}
+skill_installed() { [ -f "$SKILLS_DIR/$1/SKILL.md" ]; }
+mcp_installed() { # name project scope
+  [ -f "$CLAUDE_JSON" ] || return 1
+  local name=$1 proj scope=$3
+  proj=$(expand_path "$2")
+  if [ "$scope" = user ]; then
+    jq -e --arg n "$name" '(.mcpServers // {})[$n] != null' "$CLAUDE_JSON" >/dev/null
+  else
+    jq -e --arg p "$proj" --arg n "$name" '((.projects[$p].mcpServers) // {})[$n] != null' "$CLAUDE_JSON" >/dev/null
+  fi
+}
+
+mcp_entry() { # id → manifest 的 JSON 物件
+  local rest=${1#mcp:}
+  jq -c --arg n "${rest%%@*}" --arg p "${rest#*@}" \
+    '.mcp[] | select(.name == $n and (.project // "~") == $p)' "$MANIFEST"
+}
+
+is_installed() {
+  local id=$1
+  case "$id" in
+    plugin:*) plugin_installed "${id#plugin:}" ;;
+    skill:*)  skill_installed "${id#skill:}" ;;
+    mcp:*)
+      local e; e=$(mcp_entry "$id")
+      [ -n "$e" ] || return 1
+      mcp_installed "$(jq -r .name <<<"$e")" "$(jq -r '.project // "~"' <<<"$e")" "$(jq -r '.scope // "local"' <<<"$e")"
+      ;;
+    *) return 1 ;;
+  esac
+}
+
+# 一次算好所有狀態：kind  id  desc  state(1/0)
+status_rows() {
+  local kind id desc
+  while IFS=$'\t' read -r kind id desc; do
+    if is_installed "$id"; then printf '%s\t%s\t%s\t1\n' "$kind" "$id" "$desc"
+    else printf '%s\t%s\t%s\t0\n' "$kind" "$id" "$desc"; fi
+  done < <(manifest_rows)
+}
+
+# ── 本機有、manifest 沒有 ────────────────────────────────────────────
+extras() {
+  local want=$1
+  if [ "$want" = all ] || [ "$want" = plugin ]; then
+    [ -f "$PLUGINS_JSON" ] && comm -23 \
+      <(jq -r '.plugins | keys[]' "$PLUGINS_JSON" | sort) \
+      <(jq -r '.plugins[].id' "$MANIFEST" | sort) | sed 's/^/plugin:/'
+  fi
+  if [ "$want" = all ] || [ "$want" = skill ]; then
+    [ -d "$SKILLS_DIR" ] && comm -23 \
+      <(find "$SKILLS_DIR/" -mindepth 1 -maxdepth 1 ! -name '.*' -exec test -f '{}/SKILL.md' \; -print | sed 's|.*/||' | sort) \
+      <(jq -r '.skills[].names[]' "$MANIFEST" | sort) | sed 's/^/skill:/'
+  fi
+  if [ "$want" = all ] || [ "$want" = mcp ]; then
+    [ -f "$CLAUDE_JSON" ] && comm -23 \
+      <(jq -r --arg h "$HOME" '
+          ((.mcpServers // {}) | keys[] | "\(.)@user"),
+          (.projects // {} | to_entries[] | .key as $p
+            | (.value.mcpServers // {}) | keys[]
+            | "\(.)@\(if $p == $h then "~" elif ($p | startswith($h + "/")) then "~" + ($p | ltrimstr($h)) else $p end)")
+        ' "$CLAUDE_JSON" | sort) \
+      <(jq -r '.mcp[] | if .scope == "user" then "\(.name)@user" else "\(.name)@\(.project // "~")" end' "$MANIFEST" | sort) \
+      | sed 's/^/mcp:/'
+  fi
+}
+
+# ── list ─────────────────────────────────────────────────────────────
+cmd_list() {
+  local want=all filter=all a
+  for a in "$@"; do
+    case "$a" in
+      plugin|plugins) want=plugin ;;
+      skill|skills)   want=skill ;;
+      mcp)            want=mcp ;;
+      --missing)      filter=0 ;;
+      --installed)    filter=1 ;;
+      *) die "不認得的參數：$a" ;;
+    esac
+  done
+
+  local rows; rows=$(status_rows)
+  local kind label n_ok n_all
+  for kind in plugin skill mcp; do
+    [ "$want" = all ] || [ "$want" = "$kind" ] || continue
+    case $kind in plugin) label=Plugins ;; skill) label=Skills ;; mcp) label=MCP ;; esac
+    n_all=$(awk -F'\t' -v k=$kind '$1==k' <<<"$rows" | grep -c . || true)
+    n_ok=$(awk -F'\t' -v k=$kind '$1==k && $4==1' <<<"$rows" | grep -c . || true)
+    printf '\n%s%s%s  %s%d/%d 已安裝%s\n' "$C_B" "$label" "$C_0" "$C_DIM" "$n_ok" "$n_all" "$C_0"
+    awk -F'\t' -v k=$kind -v f=$filter -v ok="$C_OK" -v no="$C_NO" -v dim="$C_DIM" -v z="$C_0" '
+      $1==k && (f=="all" || $4==f) {
+        mark = ($4==1) ? ok "✓" z : no "✗" z
+        printf "  %s %-58s %s%s%s\n", mark, $2, dim, $3, z
+      }' <<<"$rows"
+  done
+
+  if [ "$filter" = all ]; then
+    local ex; ex=$(extras "$want")
+    if [ -n "$ex" ]; then
+      printf '\n%s本機有、manifest 沒列%s %s（要同步請手動加進 manifest）%s\n' "$C_B" "$C_0" "$C_DIM" "$C_0"
+      sed 's/^/  ? /' <<<"$ex"
+    fi
+  fi
+  echo
+}
+
+# ── install ──────────────────────────────────────────────────────────
+ensure_marketplace() {
+  local mp=$1 repo
+  repo=$(jq -r --arg m "$mp" '.marketplaces[$m] // empty' "$MANIFEST")
+  [ -n "$repo" ] || return 0   # 未列出 = 內建 marketplace（如 anthropic-plugin-directory）
+  if [ -f "$MARKETS_JSON" ] && jq -e --arg m "$mp" 'has($m)' "$MARKETS_JSON" >/dev/null; then
+    return 0
+  fi
+  info "加入 marketplace $mp ($repo)"
+  claude plugin marketplace add "$repo"
+}
+
+install_plugin() {
+  local id=$1
+  need claude
+  ensure_marketplace "${id#*@}"
+  info "安裝 plugin $id"
+  claude plugin install "$id"
+}
+
+install_skills() { # name...（依 source 分批）
+  need npx
+  local src names n
+  for src in $(jq -r '.skills[].source' "$MANIFEST"); do
+    names=()
+    for n in "$@"; do
+      if jq -e --arg s "$src" --arg n "$n" '.skills[] | select(.source == $s) | .names | index($n)' "$MANIFEST" >/dev/null; then
+        names+=("$n")
+      fi
+    done
+    [ ${#names[@]} -gt 0 ] || continue
+    info "安裝 skills（${src}）：${names[*]}"
+    local args=() x
+    for x in "${names[@]}"; do args+=(-s "$x"); done
+    npx -y skills add "$src" "${args[@]}" -g -a claude-code -y
+  done
+}
+
+install_mcp() {
+  local id=$1 e name scope proj cfg hk var val
+  need claude
+  e=$(mcp_entry "$id")
+  [ -n "$e" ] || { warn "manifest 找不到 $id"; return 1; }
+  name=$(jq -r .name <<<"$e")
+  scope=$(jq -r '.scope // "local"' <<<"$e")
+  proj=$(expand_path "$(jq -r '.project // "~"' <<<"$e")")
+  cfg=$(jq -c --arg h "$HOME" '.config | if .args then .args |= map(if startswith("~/") then $h + ltrimstr("~") else . end) else . end' <<<"$e")
+
+  # headers_env：從環境變數或互動輸入補上 header，不落地到 manifest
+  for hk in $(jq -r '(.headers_env // {}) | keys[]' <<<"$e"); do
+    var=$(jq -r --arg k "$hk" '.headers_env[$k]' <<<"$e")
+    val=${!var:-}
+    if [ -z "$val" ]; then
+      [ -t 0 ] || { warn "$id 需要 \$${var}（$hk header），略過"; return 1; }
+      read -r -s -p "$id 的 $hk header（或先 export ${var}）: " val </dev/tty; echo
+      [ -n "$val" ] || { warn "沒有輸入，略過 $id"; return 1; }
+    fi
+    cfg=$(jq -c --arg k "$hk" --arg v "$val" '.headers[$k] = $v' <<<"$cfg")
+  done
+
+  if [ "$scope" = user ]; then
+    info "加入 MCP ${name}（user scope）"
+    claude mcp add-json -s user "$name" "$cfg"
+  else
+    [ -d "$proj" ] || { warn "目錄不存在：${proj}，略過 $id"; return 1; }
+    info "加入 MCP ${name}（local scope @ ${proj}）"
+    (cd "$proj" && claude mcp add-json -s local "$name" "$cfg")
+  fi
+}
+
+pick_missing() {
+  need fzf
+  status_rows | awk -F'\t' '$4==0 { printf "%s\t%s\n", $2, $3 }' \
+    | fzf --multi --delimiter=$'\t' --with-nth=1,2 --prompt='安裝> ' \
+          --header='Tab 多選、Enter 確認（只列未安裝）' \
+    | cut -f1
+}
+
+cmd_install() {
+  local ids=() id
+  if [ $# -eq 0 ]; then
+    while IFS= read -r id; do [ -n "$id" ] && ids+=("$id"); done < <(pick_missing || true)
+    [ ${#ids[@]} -gt 0 ] || { echo "沒有選擇任何項目。"; return 0; }
+  else
+    ids=("$@")
+  fi
+
+  local known; known=$(manifest_rows | cut -f2)
+  local skills=() failed=0
+  for id in "${ids[@]}"; do
+    grep -qxF -- "$id" <<<"$known" || { warn "manifest 沒有 $id"; failed=1; continue; }
+    if is_installed "$id"; then printf '%s✓%s %s 已安裝，略過\n' "$C_OK" "$C_0" "$id"; continue; fi
+    case "$id" in
+      plugin:*) install_plugin "${id#plugin:}" || failed=1 ;;
+      skill:*)  skills+=("${id#skill:}") ;;
+      mcp:*)    install_mcp "$id" || failed=1 ;;
+    esac
+  done
+  [ ${#skills[@]} -eq 0 ] || install_skills "${skills[@]}" || failed=1
+  return $failed
+}
+
+case "${1:-help}" in
+  list|ls)    shift; cmd_list "$@" ;;
+  install|i)  shift; cmd_install "$@" ;;
+  help|-h|--help) usage ;;
+  *) usage; exit 1 ;;
+esac

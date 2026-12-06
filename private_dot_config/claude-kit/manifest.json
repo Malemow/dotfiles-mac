@@ -1,0 +1,95 @@
+{
+  "_comment": "claude-kit 清單：只列出「可以裝」的東西，chezmoi 不會自動安裝。用 claude-kit list / install 操作。",
+
+  "marketplaces": {
+    "claude-plugins-official": "anthropics/claude-plugins-official",
+    "claude-hud": "jarrodwatts/claude-hud",
+    "dbhub": "bytebase/dbhub",
+    "prismantis": "NahumLitvin/prismantis"
+  },
+
+  "plugins": [
+    { "id": "claude-hud@claude-hud",                              "desc": "statusline HUD（裝完要跑 /claude-hud:setup）" },
+    { "id": "prismantis@prismantis",                              "desc": "回覆的終端機繪圖／表格渲染" },
+    { "id": "frontend-design@anthropic-plugin-directory",         "desc": "前端設計 skill" },
+    { "id": "code-review-anthropics@anthropic-plugin-directory",  "desc": "code review" },
+    { "id": "playwright@anthropic-plugin-directory",              "desc": "Playwright 瀏覽器 MCP" },
+    { "id": "claude-code-setup@anthropic-plugin-directory",       "desc": "自動化建議" },
+    { "id": "commit-commands@anthropic-plugin-directory",         "desc": "/commit、/commit-push-pr" },
+    { "id": "pr-review-toolkit@anthropic-plugin-directory",       "desc": "PR review agents" },
+    { "id": "cloudflare@anthropic-plugin-directory",              "desc": "Cloudflare skills + MCP" },
+    { "id": "laravel-boost@anthropic-plugin-directory",           "desc": "Laravel Boost MCP" },
+    { "id": "prisma@anthropic-plugin-directory",                  "desc": "Prisma MCP" },
+    { "id": "typescript-lsp@claude-plugins-official",             "desc": "LSP: TypeScript" },
+    { "id": "gopls-lsp@claude-plugins-official",                  "desc": "LSP: Go" },
+    { "id": "rust-analyzer-lsp@claude-plugins-official",          "desc": "LSP: Rust" },
+    { "id": "php-lsp@claude-plugins-official",                    "desc": "LSP: PHP" },
+    { "id": "lua-lsp@claude-plugins-official",                    "desc": "LSP: Lua" }
+  ],
+
+  "skills": [
+    { "source": "addyosmani/agent-skills", "names": [
+      "accessibility-engineering", "api-and-interface-design", "browser-testing-with-devtools",
+      "ci-cd-and-automation", "code-review-and-quality", "code-simplification",
+      "constraint-driven-development", "context-engineering", "debugging-and-error-recovery",
+      "deprecation-and-migration", "documentation-and-adrs", "doubt-driven-development",
+      "frontend-ui-engineering", "git-workflow-and-versioning", "idea-refine",
+      "incremental-implementation", "interview-me", "observability-and-instrumentation",
+      "performance-optimization", "planning-and-task-breakdown", "security-and-hardening",
+      "shipping-and-launch", "source-driven-development", "spec-driven-development",
+      "test-driven-development", "using-agent-skills"
+    ]},
+    { "source": "antfu/skills", "names": [
+      "antfu", "antfu-create-pr", "antfu-issue-triage", "antfu-query", "antfu-simplify",
+      "antfu-upgrade-deps", "nitro", "nuxt", "pinia", "pnpm", "unocss", "vite",
+      "vitepress", "vitest", "vue"
+    ]},
+    { "source": "vercel-labs/agent-skills", "names": [
+      "deploy-to-vercel", "vercel-cli-with-tokens", "vercel-composition-patterns",
+      "vercel-optimize", "vercel-react-best-practices", "vercel-react-native-skills",
+      "vercel-react-view-transitions", "web-design-guidelines", "writing-guidelines"
+    ]},
+    { "source": "vercel-labs/skills", "names": [ "find-skills" ] },
+    { "source": "shadcn-ui/ui", "names": [ "shadcn", "migrate-radix-to-base" ] },
+    { "source": "obsidianmd/obsidian-skills", "names": [
+      "defuddle", "json-canvas", "knap", "obsidian-bases", "obsidian-cli",
+      "obsidian-headless", "obsidian-markdown"
+    ]},
+    { "source": "Agents365-ai/365-skills", "names": [
+      "agent-native-design", "assetseeker", "asta", "bangumi-frames", "bbc-skill",
+      "excalidraw", "figshare-skill", "grant-thinking-cn-biology", "grant-thinking-general",
+      "imagencn", "journal-abbrev", "journal-if", "journal-meta", "mermaid-skill",
+      "obsidian-dev-rules", "obsidian-organizer", "paper-fetch", "pi-cli-runtime",
+      "pi-dev-rules", "pi-durable-dev-rules", "pi-prompting", "pi-result-handling",
+      "plantuml-skill", "scientific-thinking", "scientific-thinking-biology",
+      "semanticscholar-skill", "target-prioritization", "tldraw-skill", "tmux-skill",
+      "ttscn", "videogencn", "xfetch", "yt2bb", "zenodo-skill", "zotero-dev-rules"
+    ]}
+  ],
+
+  "_mcp_comment": "scope=local 會在 project 目錄下執行 claude mcp add-json；headers_env 的值從環境變數讀，沒設就互動輸入，不會寫進 git。",
+  "mcp": [
+    { "name": "drawio", "scope": "local", "project": "~", "desc": "draw.io 圖表",
+      "config": { "type": "stdio", "command": "npx", "args": ["@next-ai-drawio/mcp-server@latest"] } },
+    { "name": "linear-server", "scope": "local", "project": "~", "desc": "Linear（OAuth）",
+      "config": { "type": "http", "url": "https://mcp.linear.app/mcp" } },
+    { "name": "linear-server", "scope": "local", "project": "~/project/company/NIBMS_Client", "desc": "Linear（OAuth）",
+      "config": { "type": "http", "url": "https://mcp.linear.app/mcp" } },
+    { "name": "linear-server", "scope": "local", "project": "~/project/company/ibms-website", "desc": "Linear（OAuth）",
+      "config": { "type": "http", "url": "https://mcp.linear.app/mcp" } },
+    { "name": "translate", "scope": "local", "project": "~/project/company/ibms-website", "desc": "公司翻譯服務",
+      "config": { "type": "http", "url": "https://translate.tcitech.com.tw/mcp" },
+      "headers_env": { "Authorization": "TRANSLATE_MCP_AUTH" } },
+    { "name": "translate", "scope": "local", "project": "~/project/company/translate_manage", "desc": "公司翻譯服務",
+      "config": { "type": "http", "url": "https://translate.tcitech.com.tw/mcp" },
+      "headers_env": { "Authorization": "TRANSLATE_MCP_AUTH" } },
+    { "name": "aps", "scope": "local", "project": "~/project/company", "desc": "Autodesk APS 文件",
+      "config": { "type": "http", "url": "https://developer.api.autodesk.com/knowledge/public/v1/mcp" } },
+    { "name": "dbhub", "scope": "local", "project": "~/project/company", "desc": "資料庫（需要 dbhub.toml）",
+      "config": { "type": "stdio", "command": "npx",
+                  "args": ["-y", "@bytebase/dbhub@latest", "--transport", "stdio", "--config", "~/project/company/dbhub.toml"] } },
+    { "name": "dbhub", "scope": "local", "project": "~/project/company/iBMS_Server", "desc": "資料庫（需要 dbhub.toml）",
+      "config": { "type": "stdio", "command": "npx",
+                  "args": ["-y", "@bytebase/dbhub@latest", "--transport", "stdio", "--config", "~/project/company/dbhub.toml"] } }
+  ]
+}
