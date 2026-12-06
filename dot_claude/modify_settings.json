@@ -1,0 +1,16 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  只納管共用設定（.chezmoitemplates/claude-settings.json）。
+  plugin 相關欄位保留各台機器本機的值，不進 git。
+*/ -}}
+{{- $managed := includeTemplate "claude-settings.json" . | fromJson -}}
+{{- $current := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $current = .chezmoi.stdin | fromJson -}}
+{{- end -}}
+{{- range list "enabledPlugins" "extraKnownMarketplaces" "pluginConfigs" "statusLine" -}}
+{{-   if hasKey $current . -}}
+{{-     $_ := set $managed . (get $current .) -}}
+{{-   end -}}
+{{- end -}}
+{{ $managed | toPrettyJson }}
