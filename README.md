@@ -112,6 +112,24 @@ claude-kit install plugin:prisma@anthropic-plugin-directory skill:vue mcp:drawio
 
 ID 格式：`plugin:<name>@<marketplace>`、`skill:<name>`、`mcp:<name>@<project>`。
 
+所有項目都已安裝時，`claude-kit install` 不會開選單，只顯示提示。
+
+| 環境變數 | 用途 |
+| --- | --- |
+| `CLAUDE_KIT_MANIFEST` | 改用其他清單檔（預設 `~/.config/claude-kit/manifest.json`） |
+| `CLAUDE_KIT_FZF_OPTS` | 傳給 fzf 的額外參數，例如預先填好搜尋字或不開互動畫面直接篩選 |
+
+```bash
+# 開選單時預先搜尋 vercel
+CLAUDE_KIT_FZF_OPTS="--query=vercel" claude-kit install
+
+# 不開互動畫面：精確篩出 skill:antfu-query 並安裝（測試用）
+CLAUDE_KIT_FZF_OPTS="--exact --filter=skill:antfu-query" claude-kit install
+
+# 在空的 HOME 預覽完整選單（Esc 離開不會安裝）
+HOME=$(mktemp -d) claude-kit install
+```
+
 | 類型 | 安裝方式 | 判斷已安裝 |
 | --- | --- | --- |
 | plugin | 需要時先 `claude plugin marketplace add`，再 `claude plugin install` | `~/.claude/plugins/installed_plugins.json` |
