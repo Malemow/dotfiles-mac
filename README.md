@@ -135,8 +135,7 @@ exit
 ├── private_dot_config/
 │   ├── btop/btop.conf                  # btop 系統監控設定
 │   ├── gh/config.yml                   # GitHub CLI 設定
-│   ├── iterm2/com.googlecode.iterm2.plist # iTerm2 完整設定（外觀、快捷鍵、Profile）
-│   └── spotify-player/app.toml         # spotify-player CLI 設定
+│   └── iterm2/com.googlecode.iterm2.plist # iTerm2 完整設定（外觀、快捷鍵、Profile）
 ├── run_onchange_before_install-packages.sh.tmpl # Brewfile 變更時自動安裝套件
 └── run_onchange_after_configure-macos.sh        # macOS 系統參數與 iTerm2 設定
 ```
