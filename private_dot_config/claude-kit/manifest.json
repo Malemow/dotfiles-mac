@@ -67,29 +67,11 @@
     ]}
   ],
 
-  "_mcp_comment": "scope=local 會在 project 目錄下執行 claude mcp add-json；headers_env 的值從環境變數讀，沒設就互動輸入，不會寫進 git。",
+  "_mcp_comment": "只收 user scope（到處都能用）。專案綁定的 local MCP 不放這裡，各台自己用 claude mcp add 加。headers_env 的值從環境變數讀，沒設就互動輸入，不會寫進 git。",
   "mcp": [
-    { "name": "drawio", "scope": "local", "project": "~", "desc": "draw.io 圖表",
+    { "name": "drawio", "desc": "draw.io 圖表",
       "config": { "type": "stdio", "command": "npx", "args": ["@next-ai-drawio/mcp-server@latest"] } },
-    { "name": "linear-server", "scope": "local", "project": "~", "desc": "Linear（OAuth）",
-      "config": { "type": "http", "url": "https://mcp.linear.app/mcp" } },
-    { "name": "linear-server", "scope": "local", "project": "~/project/company/NIBMS_Client", "desc": "Linear（OAuth）",
-      "config": { "type": "http", "url": "https://mcp.linear.app/mcp" } },
-    { "name": "linear-server", "scope": "local", "project": "~/project/company/ibms-website", "desc": "Linear（OAuth）",
-      "config": { "type": "http", "url": "https://mcp.linear.app/mcp" } },
-    { "name": "translate", "scope": "local", "project": "~/project/company/ibms-website", "desc": "公司翻譯服務",
-      "config": { "type": "http", "url": "https://translate.tcitech.com.tw/mcp" },
-      "headers_env": { "Authorization": "TRANSLATE_MCP_AUTH" } },
-    { "name": "translate", "scope": "local", "project": "~/project/company/translate_manage", "desc": "公司翻譯服務",
-      "config": { "type": "http", "url": "https://translate.tcitech.com.tw/mcp" },
-      "headers_env": { "Authorization": "TRANSLATE_MCP_AUTH" } },
-    { "name": "aps", "scope": "local", "project": "~/project/company", "desc": "Autodesk APS 文件",
-      "config": { "type": "http", "url": "https://developer.api.autodesk.com/knowledge/public/v1/mcp" } },
-    { "name": "dbhub", "scope": "local", "project": "~/project/company", "desc": "資料庫（需要 dbhub.toml）",
-      "config": { "type": "stdio", "command": "npx",
-                  "args": ["-y", "@bytebase/dbhub@latest", "--transport", "stdio", "--config", "~/project/company/dbhub.toml"] } },
-    { "name": "dbhub", "scope": "local", "project": "~/project/company/iBMS_Server", "desc": "資料庫（需要 dbhub.toml）",
-      "config": { "type": "stdio", "command": "npx",
-                  "args": ["-y", "@bytebase/dbhub@latest", "--transport", "stdio", "--config", "~/project/company/dbhub.toml"] } }
+    { "name": "linear-server", "desc": "Linear（OAuth，裝完在 /mcp 登入）",
+      "config": { "type": "http", "url": "https://mcp.linear.app/mcp" } }
   ]
 }

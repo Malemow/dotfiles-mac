@@ -107,10 +107,10 @@ chezmoi **不會**自動安裝任何 plugin、skill 或 MCP，只會放好 `clau
 claude-kit list                      # 全部項目：✓ 已安裝 / ✗ 未安裝，另列「本機有、清單沒列」的項目
 claude-kit list skill --missing      # 只看某一類（plugin / skill / mcp），可加 --missing / --installed
 claude-kit install                   # 用 fzf 從未安裝的項目挑選（Tab 多選）
-claude-kit install plugin:prisma@anthropic-plugin-directory skill:vue mcp:drawio@~
+claude-kit install plugin:prisma@anthropic-plugin-directory skill:vue mcp:drawio
 ```
 
-ID 格式：`plugin:<name>@<marketplace>`、`skill:<name>`、`mcp:<name>@<project>`。
+ID 格式：`plugin:<name>@<marketplace>`、`skill:<name>`、`mcp:<name>`。
 
 所有項目都已安裝時，`claude-kit install` 不會開選單，只顯示提示。
 
@@ -134,9 +134,10 @@ HOME=$(mktemp -d) claude-kit install
 | --- | --- | --- |
 | plugin | 需要時先 `claude plugin marketplace add`，再 `claude plugin install` | `~/.claude/plugins/installed_plugins.json` |
 | skill | `npx skills add <source> -s <name> -g -a claude-code`，同 source 一次裝 | `~/.claude/skills/<name>/SKILL.md` |
-| mcp | 切到 `project` 目錄後 `claude mcp add-json -s local`（目錄不存在就略過） | `~/.claude.json` 對應專案的 `mcpServers` |
+| mcp | `claude mcp add-json -s user` | `~/.claude.json` 頂層的 `mcpServers` |
 
-- **密鑰不進 git**：MCP 的 `headers_env` 只記環境變數名稱（例如 `translate` 的 `Authorization` 讀 `TRANSLATE_MCP_AUTH`），沒設就在安裝時互動輸入。
+- **MCP 只收 user scope**：清單裡的 MCP 到哪個目錄都能用。綁定專案目錄的 local MCP（例如公司專案的 dbhub、translate）換台電腦不一定能用，不放進清單，`list` 也不會列出來，各台自己用 `claude mcp add` 加。
+- **密鑰不進 git**：MCP 若需要 header，在清單用 `headers_env` 只記環境變數名稱，沒設就在安裝時互動輸入。
 - **新增項目**：在某台裝了新東西後，`claude-kit list` 會列在最下面，手動補進 `manifest.json` 再 commit。
 - **只裝不刪**：從清單拿掉的項目不會自動從各台機器移除，要自己 `claude plugin uninstall` / `npx skills remove` / `claude mcp remove`。
 - 依賴：`jq`（macOS 內建 `/usr/bin/jq`）、`fzf`（互動挑選，Brewfile）、`npx`（裝 skills，Node 由 Brewfile 的 `fnm` 安裝）；相容 macOS 內建的 bash 3.2。
