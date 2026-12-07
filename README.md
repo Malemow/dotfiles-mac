@@ -1,6 +1,6 @@
 # 🍎 Lifan's macOS Dotfiles (Powered by Chezmoi)
 
-這套 Dotfiles 使用 [chezmoi](https://www.chezmoi.io/) 進行管理，支援一鍵配置新 Mac、Homebrew 套件同步、1Password 整合、Zsh/p10k、IdeaVim、Neovim 與 AI agent CLI（Claude Code / Gemini / Copilot）設定。
+這套 Dotfiles 使用 [chezmoi](https://www.chezmoi.io/) 進行管理，支援一鍵配置新 Mac、Homebrew 套件同步、1Password 整合、Zsh/p10k、IdeaVim、Neovim 與 AI agent CLI（Claude Code / Gemini）設定。
 
 ---
 
@@ -170,7 +170,7 @@ exit
 
 ## 🤖 AI Agent CLI 設定
 
-納管 Claude Code、Gemini/Antigravity、GitHub Copilot CLI，**只收設定、不收執行期資料**
+納管 Claude Code、Gemini/Antigravity，**只收設定、不收執行期資料**
 （`~/.claude` 光是對話紀錄與外掛就有 1.2G，全部排除在 `.chezmoiignore`）。
 
 | 檔案 | 說明 |
@@ -182,7 +182,6 @@ exit
 | `dot_local/bin/executable_claude-kit` | 依清單查看、選擇性安裝的 script |
 | `dot_gemini/GEMINI.md` | Gemini CLI 全域指令 |
 | `dot_gemini/antigravity-cli/private_settings.json.tmpl` | Antigravity CLI 設定（telemetry、trustedWorkspaces） |
-| `dot_copilot/copilot-instructions.md` | GitHub Copilot CLI 全域指令 |
 
 ### 沒有納管的東西
 
@@ -272,8 +271,6 @@ HOME=$(mktemp -d) claude-kit install
 │   ├── GEMINI.md                       # Gemini CLI 全域指令
 │   └── antigravity-cli/
 │       └── private_settings.json.tmpl  # Antigravity CLI 設定
-├── dot_copilot/
-│   └── copilot-instructions.md         # GitHub Copilot CLI 全域指令
 ├── private_dot_gitconfig               # Git 設定與 1Password 簽名
 ├── private_dot_ssh/
 │   └── config                          # SSH Agent 設定

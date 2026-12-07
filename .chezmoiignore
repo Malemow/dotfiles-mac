@@ -39,14 +39,6 @@ Brewfile.*
 # 只含本機隨機產生的 remoteControlHostname
 .gemini/config
 
-# GitHub Copilot CLI
-.copilot/config.json
-.copilot/logs
-.copilot/session-state
-.copilot/session-store.db*
-.copilot/jb
-.copilot/installed-plugins
-
 # ── 終端機：依 chezmoi init 時選的 terminal 只納管對應的設定 ─────────────
 {{ if ne .terminal "kitty" }}
 .config/kitty
