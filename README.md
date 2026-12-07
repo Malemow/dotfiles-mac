@@ -17,7 +17,7 @@
 
 | 項目 | `iterm2` | `kitty` |
 | --- | --- | --- |
-| Homebrew | `Brewfile` + `Brewfile.iterm2` | `Brewfile` + `Brewfile.kitty`（kitty、fish、fisher、skhd tap） |
+| Homebrew | `Brewfile` + `Brewfile.iterm2` | `Brewfile` + `Brewfile.kitty`（kitty、fish、fisher、skhd） |
 | 設定檔 | `~/.config/iterm2/` | `~/.config/kitty/`、`~/.config/fish/`、`~/.skhdrc` |
 | Claude Code hooks | iTerm2 `it2` 通知 hooks | 無 |
 | macOS 偏好設定 | iTerm2 讀取 `~/.config/iterm2` | 無 |
@@ -220,7 +220,7 @@ HOME=$(mktemp -d) claude-kit install
 ├── .chezmoi.toml.tmpl                  # init 時選 terminal（iterm2 / kitty）
 ├── Brewfile                            # Homebrew 共用套件
 ├── Brewfile.iterm2                     # [iterm2] iTerm2
-├── Brewfile.kitty                      # [kitty] kitty、fish、fisher、skhd tap
+├── Brewfile.kitty                      # [kitty] kitty、fish、fisher、skhd
 ├── dot_zshrc                           # Zsh 核心設定
 ├── dot_p10k.zsh                        # Powerlevel10k 主題
 ├── dot_zprofile                        # Zprofile (Homebrew / PATH)
