@@ -1,5 +1,6 @@
 README.md
 Brewfile
+Brewfile.*
 .DS_Store
 
 # ── AI agent 工具：只納管設定，其餘為執行期資料 ────────────────────────
@@ -46,3 +47,12 @@ Brewfile
 .copilot/jb
 .copilot/installed-plugins
 
+# ── 終端機：依 chezmoi init 時選的 terminal 只納管對應的設定 ─────────────
+{{ if ne .terminal "kitty" }}
+.config/kitty
+.config/fish
+.skhdrc
+{{ end }}
+{{ if ne .terminal "iterm2" }}
+.config/iterm2
+{{ end }}

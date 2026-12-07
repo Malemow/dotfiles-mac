@@ -1,0 +1,39 @@
+{{- if eq .terminal "kitty" -}}
+#!/bin/bash
+# terminal = "kitty" 時才執行：把 ~/.config/fish/tide-config.fish 的 tide 設定寫回 fish 全域變數
+# tide-config hash: {{ include "private_dot_config/fish/tide-config.fish" | sha256sum }}
+
+set -eufo pipefail
+
+if ! command -v fish >/dev/null 2>&1; then
+    for p in /opt/homebrew/bin /usr/local/bin; do
+        [ -x "$p/fish" ] && PATH="$p:$PATH" && break
+    done
+fi
+
+if ! command -v fish >/dev/null 2>&1; then
+    echo "⚠️  找不到 fish，略過套用 tide 設定。"
+    exit 0
+fi
+
+echo "=================================================="
+echo "🌊 Applying tide prompt config..."
+echo "=================================================="
+
+# 與 tide configure 結束時的流程相同：寫入設定 → 依本機工具過濾項目 → 重建快取 → 清掉舊 prompt
+fish -c '
+    if not functions -q _tide_remove_unusable_items
+        echo "⚠️  tide 尚未安裝（fisher update 失敗？），略過。"
+        exit 0
+    end
+    source $__fish_config_dir/tide-config.fish
+    _tide_remove_unusable_items
+    _tide_cache_variables
+    set -l old (set --universal --names | string match "_tide_prompt_*")
+    if set -q old[1]
+        set -e $old
+    end
+' </dev/null
+
+echo "✅ tide 設定已套用，開新的 fish 視窗即可看到。"
+{{ end -}}

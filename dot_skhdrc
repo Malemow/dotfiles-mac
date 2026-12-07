@@ -1,0 +1,2 @@
+# ⌃I：切換 kitty quick access terminal（取代 iTerm2 hotkey window）
+ctrl - i : /Applications/kitty.app/Contents/MacOS/kitten quick-access-terminal

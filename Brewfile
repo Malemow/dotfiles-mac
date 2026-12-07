@@ -42,16 +42,16 @@ brew "zsh-completions"
 brew "zsh-syntax-highlighting"
 # Command-line interface for 1Password
 cask "1password-cli"
-# Claude desktop app
+# Anthropic's official Claude AI desktop app
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# JetBrains Mono and Maple Mono hybrid with Nerd Fonts icons
 cask "font-jetbrains-maple-mono-nf"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Window manager
 cask "grid"
-# Terminal emulator as alternative to Apple's Terminal app
-cask "iterm2"
 # Menu bar manager
 cask "jordanbaird-ice"
 # Input method for Bopomofo (Phonetic Symbols of Mandarin Chinese)

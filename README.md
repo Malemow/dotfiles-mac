@@ -4,25 +4,49 @@
 
 ---
 
-## 🐱 另一套設定：`kitty` branch
+## 🖥️ 終端機：iTerm2 或 kitty
 
-除了這個 `main`（iTerm2 + Zsh + Powerlevel10k），倉庫還有一個長期並存的 [`kitty`](https://github.com/Malemow/dotfiles-mac/tree/kitty) branch，**不會合併回 `main`**：
+同一份 dotfiles 支援兩套終端機設定，每台機器在 `chezmoi init` 時選一次 `terminal`，答案存在本機的 `~/.config/chezmoi/chezmoi.toml`（不進 git）：
 
-| Branch | 終端機 | Shell / Prompt | 快捷叫出終端機 |
+| `terminal` | 終端機 | Shell / Prompt | 快捷叫出終端機 |
 | --- | --- | --- | --- |
-| `main` | iTerm2 | Zsh + Oh My Zsh + Powerlevel10k | iTerm2 hotkey window |
+| `iterm2`（預設） | iTerm2 | Zsh + Oh My Zsh + Powerlevel10k | iTerm2 hotkey window |
 | `kitty` | kitty | fish + fisher + tide（Zsh 設定仍保留） | skhd：`⌃I` 開關 kitty quick access terminal |
 
-```bash
-# 新 Mac 直接裝 kitty 版
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --branch kitty Malemow/dotfiles-mac
+依選擇套用的內容：
 
-# 已安裝的機器切換到 kitty 版 / 切回 main
-chezmoi git -- switch kitty && chezmoi apply
-chezmoi git -- switch main && chezmoi apply
+| 項目 | `iterm2` | `kitty` |
+| --- | --- | --- |
+| Homebrew | `Brewfile` + `Brewfile.iterm2` | `Brewfile` + `Brewfile.kitty`（kitty、fish、fisher、skhd tap） |
+| 設定檔 | `~/.config/iterm2/` | `~/.config/kitty/`、`~/.config/fish/`、`~/.skhdrc` |
+| Claude Code hooks | iTerm2 `it2` 通知 hooks | 無 |
+| macOS 偏好設定 | iTerm2 讀取 `~/.config/iterm2` | 無 |
+| Zsh | 載入 iTerm2 shell integration | 無 |
+| 腳本 | — | 預設 shell 改 fish、`fisher update`、套用 tide 外觀 |
+
+實作方式：`.chezmoi.toml.tmpl` 用 `promptChoiceOnce` 問一次，`.chezmoiignore` 依 `.terminal` 略過另一套的檔案，其他差異用 `{{ if eq .terminal "kitty" }}` 樣板切換；kitty 專用腳本在 `iterm2` 時渲染成空白，chezmoi 會自動跳過。
+
+### 換終端機
+
+```bash
+chezmoi init --prompt   # 重新回答 terminal
+chezmoi apply
 ```
 
-`kitty` 版的完整說明（納管哪些檔案、fish 首次設定、如何同步 `main` 的更新）請看 [`kitty` branch 的 README](https://github.com/Malemow/dotfiles-mac/blob/kitty/README.md)。
+換掉後 chezmoi 只會**停止管理**另一套的檔案，不會刪除它們。
+
+### kitty 專屬說明
+
+- fish 只納管 `fish_plugins`、`conf.d/*.fish`、`tide-config.fish` 和自訂的 `tide-export`；fisher 裝的插件檔（tide、colored_man_pages，含 `fish_mode_prompt.fish`）由 `fisher update` 依 `fish_plugins` 裝回。
+- `fish_variables` 每台機器不同，不納管；只把其中 180 個 `tide_*` 外觀設定匯出到 `tide-config.fish`。
+- 修改 tide 外觀：
+
+```fish
+tide configure   # 互動式選外觀
+tide-export      # 匯出到 tide-config.fish 並 chezmoi add
+```
+
+再到 chezmoi 倉庫 commit、push，其他 kitty 機器 `chezmoi apply` 時會自動套用。
 
 ---
 
@@ -31,16 +55,21 @@ chezmoi git -- switch main && chezmoi apply
 在全新的 Mac 上，打開終端機只需執行一行指令：
 
 ```bash
+# 會詢問 terminal（iterm2 / kitty）
 sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply Malemow/dotfiles-mac
+
+# 或直接指定
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --promptChoice terminal=kitty Malemow/dotfiles-mac
 ```
 
 這會自動完成：
-1. 下載並安裝 Homebrew 及所有工具與 App（依據 `Brewfile`）
+1. 下載並安裝 Homebrew 及所有工具與 App（依據 `Brewfile` 與 `Brewfile.<terminal>`）
 2. 配置 Zsh、Oh My Zsh 插件與 Powerlevel10k 主題
 3. 建立 Neovim 設定（自動同步 `Malemow/My-NeoVim` 倉庫）
 4. 套用 macOS 最佳化系統偏好設定（鍵盤加速、Finder 顯示副檔名、Dock 動畫等）
 5. 連結 Git 與 1Password SSH 簽署設定
 6. 還原 AI agent CLI 設定
+7. 選 `kitty` 時：預設 shell 改成 fish、`fisher update` 裝插件、套用 tide 外觀
 
 ---
 
@@ -80,9 +109,14 @@ chezmoi apply
 當你透過 `brew install` 或 `brew install --cask` 安裝了新軟體，可以隨時更新 `Brewfile`：
 
 ```bash
-# 重新產生 Brewfile 到 source 倉庫
-brew bundle dump --file="$(chezmoi source-path)/Brewfile" --force
+# 先 dump 到暫存檔，再把差異手動放進對應的檔案
+brew bundle dump --file=/tmp/Brewfile.dump --force
+diff /tmp/Brewfile.dump "$(chezmoi source-path)/Brewfile"
 ```
+
+- 兩種終端機都要的套件 → `Brewfile`
+- 只有 iTerm2 / kitty 用的 → `Brewfile.iterm2` / `Brewfile.kitty`
+- fnm 裝的全域 npm 套件（例如 `corepack`）可能被 dump 進來，不用加
 
 ### 5. 提交與推送到 GitHub
 進入 dotfiles 倉庫目錄進行 Git 操作：
@@ -180,16 +214,20 @@ HOME=$(mktemp -d) claude-kit install
 ```text
 ~/.local/share/chezmoi/
 ├── .chezmoiexternal.toml               # 自動下載 Oh-My-Zsh / 插件 / Neovim 倉庫
-├── .chezmoiignore                      # 避免同步到 $HOME 的檔案（如 README、Brewfile 等）
+├── .chezmoiignore                      # 避免同步到 $HOME 的檔案；依 terminal 略過另一套設定
 ├── .chezmoitemplates/
 │   └── claude-settings.json            # Claude Code 共用設定（給 modify_settings.json 使用）
-├── Brewfile                            # Homebrew 套件清單
+├── .chezmoi.toml.tmpl                  # init 時選 terminal（iterm2 / kitty）
+├── Brewfile                            # Homebrew 共用套件
+├── Brewfile.iterm2                     # [iterm2] iTerm2
+├── Brewfile.kitty                      # [kitty] kitty、fish、fisher、skhd tap
 ├── dot_zshrc                           # Zsh 核心設定
 ├── dot_p10k.zsh                        # Powerlevel10k 主題
 ├── dot_zprofile                        # Zprofile (Homebrew / PATH)
 ├── dot_zshenv                          # Zshenv (Cargo / Rust)
 ├── dot_ideavimrc                       # JetBrains IdeaVim 設定
 ├── dot_gitconfig-company               # 公司專用 Git 設定
+├── dot_skhdrc                          # [kitty] skhd 全域快捷鍵
 ├── dot_claude/
 │   ├── CLAUDE.md                       # Claude Code 全域指令
 │   └── modify_settings.json            # 合併共用設定，保留本機 plugin / statusline
@@ -207,9 +245,15 @@ HOME=$(mktemp -d) claude-kit install
 ├── private_dot_config/
 │   ├── btop/btop.conf                  # btop 系統監控設定
 │   ├── claude-kit/manifest.json        # claude-kit 的安裝清單
+│   ├── fish/                           # [kitty] fish 設定（conf.d、fish_plugins、tide-config）
 │   ├── gh/config.yml                   # GitHub CLI 設定
-│   └── iterm2/com.googlecode.iterm2.plist # iTerm2 完整設定（外觀、快捷鍵、Profile）
+│   ├── iterm2/com.googlecode.iterm2.plist # [iterm2] iTerm2 完整設定（外觀、快捷鍵、Profile）
+│   ├── kitty/                          # [kitty] kitty 終端機設定
+│   └── zsh/conf.d/20-tools.zsh.tmpl    # 工具設定（[iterm2] 載入 shell integration）
 ├── run_onchange_before_install-packages.sh.tmpl # Brewfile 變更時自動安裝套件
-└── run_onchange_after_configure-macos.sh        # macOS 系統參數與 iTerm2 設定
+├── run_onchange_after_configure-macos.sh.tmpl   # macOS 系統參數（[iterm2] iTerm2 偏好設定）
+├── run_onchange_after_set-default-shell.sh.tmpl # [kitty] 預設 shell 改成 fish
+├── run_onchange_after_fisher-update.sh.tmpl     # [kitty] fish_plugins 變動時 fisher update
+└── run_onchange_after_tide-config.sh.tmpl       # [kitty] tide-config.fish 變動時套用 tide 外觀
 ```
 

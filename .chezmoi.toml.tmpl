@@ -1,0 +1,4 @@
+{{- /* 每台機器在 chezmoi init 時選一次終端機；改選：chezmoi init --prompt */ -}}
+{{- $terminal := promptChoiceOnce . "terminal" "terminal" (list "iterm2" "kitty") "iterm2" -}}
+[data]
+    terminal = {{ $terminal | quote }}

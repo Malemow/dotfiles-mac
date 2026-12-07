@@ -1,0 +1,8 @@
+# kitty 專用套件（terminal = "kitty" 時才安裝）
+tap "koekeishiya/formulae", trusted: { formulae: ["skhd"] }
+# User-friendly command-line shell for UNIX-like operating systems
+brew "fish"
+# Plugin manager for the Fish shell
+brew "fisher"
+# GPU-based terminal emulator
+cask "kitty"

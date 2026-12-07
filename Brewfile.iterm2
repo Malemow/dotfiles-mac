@@ -1,0 +1,3 @@
+# iTerm2 專用套件（terminal = "iterm2" 時才安裝）
+# Terminal emulator as alternative to Apple's Terminal app
+cask "iterm2"

@@ -1,0 +1,39 @@
+{{- if eq .terminal "kitty" -}}
+#!/bin/bash
+# terminal = "kitty" 時才執行：把登入 shell 設成 Homebrew 安裝的 fish（已經是就略過）
+
+set -eufo pipefail
+
+[ "$(uname)" = "Darwin" ] || exit 0
+
+if command -v brew >/dev/null 2>&1; then
+    fish_path="$(brew --prefix)/bin/fish"
+else
+    fish_path="/opt/homebrew/bin/fish"
+fi
+
+if [ ! -x "$fish_path" ]; then
+    echo "⚠️  找不到 fish（$fish_path），略過設定預設 shell。"
+    exit 0
+fi
+
+current_shell="$(dscl . -read "$HOME" UserShell | awk '{print $2}')"
+if [ "$current_shell" = "$fish_path" ]; then
+    echo "✅ 預設 shell 已經是 fish。"
+    exit 0
+fi
+
+echo "=================================================="
+echo "🐟 Setting default shell to fish..."
+echo "=================================================="
+
+if ! grep -qxF "$fish_path" /etc/shells; then
+    echo "==> 把 $fish_path 加進 /etc/shells（需要 sudo 密碼）"
+    echo "$fish_path" | sudo tee -a /etc/shells >/dev/null
+fi
+
+echo "==> chsh -s $fish_path（需要登入密碼）"
+chsh -s "$fish_path"
+
+echo "✅ 預設 shell 已改成 fish，重新登入或開新視窗後生效。"
+{{ end -}}

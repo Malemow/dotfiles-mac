@@ -1,5 +1,6 @@
 #!/bin/bash
 # Brewfile hash: {{ include "Brewfile" | sha256sum }}
+# Brewfile.{{ .terminal }} hash: {{ include (printf "Brewfile.%s" .terminal) | sha256sum }}
 
 set -eufo pipefail
 
@@ -18,10 +19,12 @@ if [ "$(uname)" = "Darwin" ]; then
     fi
 
     # Bundle install
-    if [ -f "{{ .chezmoi.sourceDir }}/Brewfile" ]; then
-        echo "==> Executing brew bundle..."
-        brew bundle --no-upgrade --file="{{ .chezmoi.sourceDir }}/Brewfile"
-    fi
+    for brewfile in "{{ .chezmoi.sourceDir }}/Brewfile" "{{ .chezmoi.sourceDir }}/Brewfile.{{ .terminal }}"; do
+        if [ -f "$brewfile" ]; then
+            echo "==> Executing brew bundle ($(basename "$brewfile"))..."
+            brew bundle --no-upgrade --file="$brewfile"
+        fi
+    done
 fi
 
 echo "✅ Homebrew packages are up to date."

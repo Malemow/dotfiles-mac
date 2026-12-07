@@ -1,5 +1,6 @@
 {
   "respectGitignore": false,
+{{- if eq .terminal "iterm2" }}
   "hooks": {
     "Notification": [
       {
@@ -102,6 +103,7 @@
       }
     ]
   },
+{{- end }}
   "language": "Chinese(Taiwan)",
   "showThinkingSummaries": true,
   "skipDangerousModePermissionPrompt": true,

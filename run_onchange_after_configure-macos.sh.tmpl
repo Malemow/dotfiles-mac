@@ -70,6 +70,7 @@ defaults write com.apple.dock mru-spaces -bool false
 # Don't show recent applications in Dock
 defaults write com.apple.dock show-recents -bool false
 
+{{ if eq .terminal "iterm2" -}}
 ###############################################################################
 # iTerm2                                                                      #
 ###############################################################################
@@ -78,6 +79,7 @@ defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$HOME/.config/it
 # Tell iTerm2 to use the custom preferences in the directory
 defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 
+{{ end -}}
 ###############################################################################
 # McBopomofo (小麥注音輸入法)                                                    #
 ###############################################################################
