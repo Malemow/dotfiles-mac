@@ -71,6 +71,42 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --promptChoice terminal=kit
 6. 還原 AI agent CLI 設定
 7. 選 `kitty` 時：預設 shell 改成 fish、`fisher update` 裝插件、套用 tide 外觀
 
+### 已安裝過 dotfiles 的機器
+
+**原本用 iTerm2（`main`）**：先 `chezmoi init` 讓它問 `terminal`（直接 Enter = `iterm2`，結果與之前相同），否則 apply 時會因缺少 `terminal` 而失敗：
+
+```bash
+chezmoi git -- pull && chezmoi init && chezmoi apply
+
+# 想順便改用 kitty
+chezmoi git -- pull && chezmoi init --promptChoice terminal=kitty && chezmoi apply
+```
+
+**曾切到舊的 `kitty` branch**：該 branch 已刪除並整合進 `main`，先切回 `main`：
+
+```bash
+chezmoi git -- fetch --prune && chezmoi git -- switch main && chezmoi git -- pull \
+  && chezmoi init --promptChoice terminal=kitty && chezmoi apply
+```
+
+### 選 `kitty` 時的注意事項
+
+1. **Command Line Tools 要夠新**：skhd 從原始碼編譯，太舊會出現 `Your Command Line Tools are too outdated`。先到「系統設定 → 一般 → 軟體更新」或用 `softwareupdate --list` 找到並安裝最新版，再重新 `chezmoi apply`。
+2. **密碼**：預設 shell 改成 fish 時，可能要輸入 sudo 密碼（加進 `/etc/shells`）與登入密碼（`chsh`）。
+3. **啟動 skhd**（`⌃I` 開關 kitty quick access terminal）：
+
+   ```bash
+   skhd --start-service
+   ```
+
+   到「系統設定 → 隱私權與安全性 → 輔助使用」打開 `skhd`（沒列出就按 ＋ 選 `/opt/homebrew/bin/skhd`，選檔時 `⌘⇧G` 可貼路徑），再：
+
+   ```bash
+   skhd --restart-service
+   ```
+
+   沒反應時看 `tail /tmp/skhd_$USER.err.log`。`brew upgrade` 更新 skhd 後可能要重新授權。
+
 ---
 
 ## 🛠️ 日常使用指南
