@@ -4,6 +4,28 @@
 
 ---
 
+## 🐱 另一套設定：`kitty` branch
+
+除了這個 `main`（iTerm2 + Zsh + Powerlevel10k），倉庫還有一個長期並存的 [`kitty`](https://github.com/Malemow/dotfiles-mac/tree/kitty) branch，**不會合併回 `main`**：
+
+| Branch | 終端機 | Shell / Prompt | 快捷叫出終端機 |
+| --- | --- | --- | --- |
+| `main` | iTerm2 | Zsh + Oh My Zsh + Powerlevel10k | iTerm2 hotkey window |
+| `kitty` | kitty | fish + fisher + tide（Zsh 設定仍保留） | skhd：`⌃I` 開關 kitty quick access terminal |
+
+```bash
+# 新 Mac 直接裝 kitty 版
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply --branch kitty Malemow/dotfiles-mac
+
+# 已安裝的機器切換到 kitty 版 / 切回 main
+chezmoi git -- switch kitty && chezmoi apply
+chezmoi git -- switch main && chezmoi apply
+```
+
+`kitty` 版的完整說明（納管哪些檔案、fish 首次設定、如何同步 `main` 的更新）請看 [`kitty` branch 的 README](https://github.com/Malemow/dotfiles-mac/blob/kitty/README.md)。
+
+---
+
 ## 🚀 快速開始 (在新 Mac 上一鍵安裝)
 
 在全新的 Mac 上，打開終端機只需執行一行指令：
