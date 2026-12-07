@@ -13,7 +13,7 @@ else
 fi
 
 if [ ! -x "$fish_path" ]; then
-    echo "⚠️  找不到 fish（$fish_path），略過設定預設 shell。"
+    echo "⚠️  找不到 fish（${fish_path}），略過設定預設 shell。"
     exit 0
 fi
 
@@ -32,7 +32,7 @@ if ! grep -qxF "$fish_path" /etc/shells; then
     echo "$fish_path" | sudo tee -a /etc/shells >/dev/null
 fi
 
-echo "==> chsh -s $fish_path（需要登入密碼）"
+echo "==> chsh -s ${fish_path}（需要登入密碼）"
 chsh -s "$fish_path"
 
 echo "✅ 預設 shell 已改成 fish，重新登入或開新視窗後生效。"
