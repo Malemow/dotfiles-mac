@@ -94,7 +94,15 @@ chezmoi git -- fetch --prune && chezmoi git -- switch main && chezmoi git -- pul
 
 1. **Command Line Tools 要夠新**：skhd 從原始碼編譯，太舊會出現 `Your Command Line Tools are too outdated`。先到「系統設定 → 一般 → 軟體更新」或用 `softwareupdate --list` 找到並安裝最新版，再重新 `chezmoi apply`。
 2. **密碼**：預設 shell 改成 fish 時，可能要輸入 sudo 密碼（加進 `/etc/shells`）與登入密碼（`chsh`）。
-3. **啟動 skhd**（`⌃I` 開關 kitty quick access terminal）：
+3. **啟動 skhd**（全域快捷鍵，設定在 `~/.skhdrc`）：
+
+   | 快捷鍵 | 動作 |
+   | --- | --- |
+   | `⌃I` | 開關 kitty quick access terminal |
+   | `⌥T` | 開啟 / 切到 kitty |
+   | `⌥Z` | 開啟 / 切到 Zen 瀏覽器 |
+
+   啟動服務：
 
    ```bash
    skhd --start-service

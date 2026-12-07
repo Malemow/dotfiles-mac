@@ -3,3 +3,6 @@ ctrl - i : /Applications/kitty.app/Contents/MacOS/kitten quick-access-terminal
 
 # ⌥T：開啟 kitty（沒開就啟動，已開就切到最前面）
 alt - t : open -a kitty
+
+# ⌥Z：開啟 Zen 瀏覽器（沒開就啟動，已開就切到最前面）
+alt - z : open -a Zen

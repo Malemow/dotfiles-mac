@@ -56,3 +56,5 @@ cask "grid"
 cask "jordanbaird-ice"
 # Input method for Bopomofo (Phonetic Symbols of Mandarin Chinese)
 cask "mcbopomofo"
+# Gecko based web browser
+cask "zen"
