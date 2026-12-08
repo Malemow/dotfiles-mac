@@ -37,7 +37,7 @@ chezmoi apply
 
 ### kitty 專屬說明
 
-- fish 只納管 `fish_plugins`、`conf.d/*.fish`、`tide-config.fish`、自訂的 `tide-export`，以及自寫的 tide 狀態列項目 `functions/_tide_item_{cpu_arch,dotnet,ip,public_ip,ram,swap,vpn_ip}.fish`；fisher 裝的插件檔（tide、colored_man_pages，含 `fish_mode_prompt.fish`）由 `fisher update` 依 `fish_plugins` 裝回。
+- fish 只納管 `config.fish`（fzf.fish 快捷鍵，需在插件之後載入）、`fish_plugins`、`conf.d/*.fish`、`tide-config.fish`、自訂的 `tide-export`，以及自寫的 tide 狀態列項目 `functions/_tide_item_{cpu_arch,dotnet,ip,public_ip,ram,swap,vpn_ip}.fish`；fisher 裝的插件檔（tide、colored_man_pages、autopair、done、sponge、puffer-fish、plugin-git、abbreviation-tips、fzf.fish，含 `fish_mode_prompt.fish`）由 `fisher update` 依 `fish_plugins` 裝回。
 - `fish_variables` 每台機器不同，不納管；只把其中 180 個 `tide_*` 外觀設定匯出到 `tide-config.fish`。
 - 新增自寫的 tide 狀態列項目後，記得 `chezmoi add ~/.config/fish/functions/_tide_item_<name>.fish`，否則其他機器會找不到 function。
 - 修改 tide 外觀：

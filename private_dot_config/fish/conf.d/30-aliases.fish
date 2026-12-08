@@ -15,12 +15,3 @@ alias vim nvim
 alias diff delta
 alias rgf "rg --files"
 alias rgh "rg --no-ignore"
-
-# 取代 OMZ git plugin 的常用縮寫
-abbr -a gst 'git status'
-abbr -a gco 'git checkout'
-abbr -a gaa 'git add --all'
-abbr -a gcm 'git commit -m'
-abbr -a gp  'git push'
-abbr -a gl  'git pull'
-abbr -a gd  'git diff'
