@@ -100,7 +100,7 @@ chezmoi git -- fetch --prune && chezmoi git -- switch main && chezmoi git -- pul
    | --- | --- |
    | `⌃I` | 開關 kitty quick access terminal |
    | `⌥T` | 開啟 / 切到 kitty |
-   | `⌥Z` | 開啟 / 切到 Zen 瀏覽器 |
+   | `⌥B` | 開啟 / 切到 Zen 瀏覽器 |
 
    啟動服務：
 
